@@ -6,6 +6,7 @@ from datetime import date, datetime
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util import dt as dt_util
@@ -106,7 +107,7 @@ async def test_followed_menu(
     assert today.attributes["starter"] == "Rillettes de la mer / Pate gascon"
     nxt = hass.states.get(registry.async_get_entity_id("sensor", DOMAIN, "toulouse_elementary_next"))
     assert nxt.attributes["date"] == "2026-12-16"
-    device = next(iter(hass.data["device_registry"].devices.values()))
+    (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), toulouse_entry.entry_id)
     assert device.manufacturer == "Ville de Toulouse"
     # No school lookup for Toulouse: only the menus are read.
     assert all("toulouse" in str(call[1]) for call in aioclient_mock.mock_calls)
