@@ -164,6 +164,30 @@ test('mini card: today and the next day in the header, expands to the full card'
   assert.equal(card.getCardSize(), 6);
 });
 
+test('weekend: Monday and Tuesday side by side, next week in the strip', () => {
+  const monday = meal('2027-03-15', 'Lentil balls');
+  const tuesday = meal('2027-03-16', 'Breaded fish');
+  const saturday = { date: '2027-03-13', served: false, closed_reason: null, labels: [] };
+  const h = hass({ today: saturday, next: { ...monday, upcoming: [monday, tuesday] }, week: [monday, tuesday] });
+  const html = render('school-canteen-card', h).shadowRoot.innerHTML;
+  assert.match(html, /<div class="eye">Monday<\/div>/);
+  assert.match(html, /<div class="eye">Tuesday<\/div>/);
+  assert.match(html, /Lentil balls/);
+  assert.match(html, /Breaded fish/);
+  assert.doesNotMatch(html, /class="day today closed"/);
+  assert.match(html, />Next week</);
+  assert.match(html, /class="d is-today"/);
+  assert.match(html, /class="d is-next"/);
+  const mini = render('school-canteen-mini-card', h).shadowRoot.innerHTML;
+  assert.match(mini, /Monday: Lentil balls/);
+  assert.match(mini, /Tuesday: Breaded fish/);
+});
+
+test('weekday: the strip is this week', () => {
+  const html = render('school-canteen-card', hass({ today: TODAY, next: NEXT, week: [TODAY, NEXT] })).shadowRoot.innerHTML;
+  assert.match(html, />This week</);
+});
+
 test('French, and the night scene with a dark theme', () => {
   const html = render('school-canteen-card', hass({ today: TODAY, next: NEXT, language: 'fr', dark: true })).shadowRoot.innerHTML;
   assert.match(html, /Déjeuner aujourd&#39;hui/);

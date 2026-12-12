@@ -53,6 +53,15 @@ LABELS: dict[str, str] = {
     "UEF": "eu_fruit_vegetable",
 }
 _CODE_SPLIT = re.compile(r"[\s/,;+]+")
+# Words the portal puts in every course of a day without lunch, and how to show them.
+CLOSED_WORDS: dict[str, str] = {
+    "FERIE": "Férié",
+    "VACANCES": "Vacances",
+    "FERME": "Fermé",
+    "GREVE": "Grève",
+    "PAS DE REPAS": "Pas de repas",
+    "PAS DE CANTINE": "Pas de cantine",
+}
 
 
 class ApiError(Exception):
@@ -85,18 +94,19 @@ class Meal:
     dishes: dict[str, Dish] = field(default_factory=dict)
     day_comment: str | None = None
     week_comment: str | None = None
+    closed: str | None = None  # "Férié"… when every course says the day has no lunch
 
     @property
     def served(self) -> bool:
         """A lunch is served that day (some course is filled in)."""
-        return any(course in self.dishes for course in LUNCH)
+        return self.closed is None and any(course in self.dishes for course in LUNCH)
 
     @property
     def closed_reason(self) -> str | None:
-        """The day comment when no lunch is served (holiday, public holiday, strike…)."""
+        """Why no lunch is served (public holiday, holiday, strike…): the courses' word, else the comments."""
         if self.served:
             return None
-        return self.day_comment or self.week_comment or None
+        return self.closed or self.day_comment or self.week_comment or None
 
     def labels(self) -> list[str]:
         """Every label of the lunch, once, in serving order."""
@@ -121,10 +131,19 @@ def sort_key(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
 
 
+def _plain(text: str) -> str:
+    """Upper case without accents, to compare portal words."""
+    return sort_key(text).upper()
+
+
 def parse_labels(codes: Any) -> list[str]:
-    """Label keys of a code field such as ``"UEL/ BIO"`` (unknown codes kept in lower case)."""
+    """Label keys of a code field such as ``"UEL/ BIO"`` (unknown codes kept in lower case).
+
+    The field sometimes holds a sentence ("Repas de fin d'année") or a closing word ("FERIE") instead of codes:
+    neither gives labels.
+    """
     text = _text(codes)
-    if not text:
+    if not text or any(c.islower() for c in text) or _plain(text) in CLOSED_WORDS:
         return []
     labels: list[str] = []
     for code in _CODE_SPLIT.split(text.upper()):
@@ -166,6 +185,20 @@ def parse_meal(record: dict[str, Any]) -> Meal | None:
         name = _text(record.get(text_field))
         if name:
             meal.dishes[course] = Dish(name, parse_labels(record.get(code_field)))
+    texts = {_plain(dish.name) for course, dish in meal.dishes.items() if course in LUNCH}
+    if texts and texts <= CLOSED_WORDS.keys():
+        # "FERIE" in every course: a day without lunch, whatever the comments say.
+        meal.closed = CLOSED_WORDS[min(texts)]
+        meal.dishes.clear()
+    elif len(texts) == 1 and sum(course in meal.dishes for course in LUNCH) > 1:
+        # One text in every course ("Repas de fin d'année"): shown once, as the main course.
+        only = next(dish for course, dish in meal.dishes.items() if course in LUNCH)
+        meal.dishes = {
+            course: dish
+            for course, dish in meal.dishes.items()
+            if course not in LUNCH and _plain(dish.name) != _plain(only.name)
+        }
+        meal.dishes["main"] = only
     return meal
 
 

@@ -55,6 +55,12 @@ Today's and tomorrow's lunch side by side, with the labels of each meal, and the
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-no-lunch.png" alt="Day without lunch" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-no-lunch-dark.png" alt="Day without lunch, dark theme" width="400"> |
 
+**Weekend**: on Saturday and Sunday the two columns show Monday's and Tuesday's lunch, and the strip the coming week.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-weekend.png" alt="Weekend: Monday and Tuesday" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-weekend-dark.png" alt="Weekend, dark theme" width="400"> |
+
 **Narrow card**: the two days stack.
 
 | Light | Dark |
@@ -127,14 +133,14 @@ One device per followed school, with three entities.
 | | |
 |---|---|
 | `state` | the main course (`unknown` on a day without lunch) |
-| `date` | day of the lunch |
+| `date` | day of the lunch (*Today's lunch*: today, even without a menu) |
 | `starter`, `main`, `side`, `dairy`, `dessert`, `snack` | each course (`snack`: the one picked in the options) |
 | `snack_kindergarten`, `snack_elementary` | both afternoon snacks |
 | `labels` | labels of the lunch: `organic`, `local`, `french_meat`, `sustainable`, `vegetarian`, `seasonal`, `eu_dairy`, `eu_fruit_vegetable` (unknown codes in lower case) |
 | `course_labels` | labels per course (not recorded in the history) |
 | `vegetarian` | `true` when the main course is vegetarian |
 | `served` | `false` on a day without lunch |
-| `closed_reason` | the reason given for a day without lunch (`Férié`, `Vacances`…) |
+| `closed_reason` | the reason given for a day without lunch (`Férié`, `Vacances`…): the word the portal puts in every course, else the day comment |
 | `day_comment`, `week_comment` | comments published with the menu |
 | `upcoming` | *Next lunch only*: the next 10 lunches with the same fields (not recorded in the history) |
 

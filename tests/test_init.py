@@ -68,7 +68,11 @@ async def test_week(hass: HomeAssistant, portal, entry, friday) -> None:
     friday.move_to(datetime(2027, 3, 13, 10, 0, tzinfo=dt_util.get_default_time_zone()))
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    week = hass.states.get(_entity(hass, "sensor", "today")).attributes["week"]
+    today = hass.states.get(_entity(hass, "sensor", "today"))
+    # Saturday: no menu, but the day is given for the card.
+    assert today.state == "unknown"
+    assert (today.attributes["date"], today.attributes["served"]) == ("2027-03-13", False)
+    week = today.attributes["week"]
     assert week[0]["date"] == "2027-03-15"
     assert [day["served"] for day in week] == [True, False, True, False, False]
     assert week[1]["closed_reason"] == "Férié"

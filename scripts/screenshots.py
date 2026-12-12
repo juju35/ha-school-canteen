@@ -99,6 +99,23 @@ WEEK = [
 ]
 
 
+def shifted(day: dict, days: int) -> dict:
+    """The same meal a few days later (the coming week, for the weekend scene)."""
+    from datetime import date, timedelta  # noqa: PLC0415
+
+    return {**day, "date": (date.fromisoformat(day["date"]) + timedelta(days=days)).isoformat()}
+
+
+NEXT_WEEK = [shifted(day, 7) for day in WEEK]
+SATURDAY = {**closed("2027-03-13", None), "served": False}
+
+
+def upcoming(today: dict, nxt: dict) -> list[dict]:
+    """The lunches from the next one on, as the Next lunch sensor lists them."""
+    days = NEXT_WEEK if today is SATURDAY else WEEK
+    return [day for day in days if day["served"] and day["date"] >= nxt["date"]]
+
+
 def hass_state(today: dict, nxt: dict, week: list, dark: bool) -> dict:
     """A mock `hass` with the school's two sensors on one device."""
     return {
@@ -129,7 +146,14 @@ def hass_state(today: dict, nxt: dict, week: list, dark: bool) -> dict:
             "sensor.sunny_hill_next_lunch": {
                 "entity_id": "sensor.sunny_hill_next_lunch",
                 "state": nxt["main"],
-                "attributes": nxt,
+                "attributes": {
+                    **nxt,
+                    "upcoming": [
+                        m
+                        for m in (NEXT_WEEK if today is SATURDAY else WEEK)
+                        if m["served"] and m["date"] >= nxt["date"]
+                    ],
+                },
             },
         },
     }
@@ -140,6 +164,7 @@ SCENES = {
     "card": ("school-canteen-card", WEEK[3], WEEK[4], WEEK, 440, []),
     "card-week": ("school-canteen-card", WEEK[3], WEEK[4], WEEK, 440, [".grid-toggle"]),
     "card-no-lunch": ("school-canteen-card", WEEK[2], WEEK[3], WEEK, 440, []),
+    "card-weekend": ("school-canteen-card", SATURDAY, NEXT_WEEK[0], NEXT_WEEK, 440, []),
     "narrow": ("school-canteen-card", WEEK[3], WEEK[4], WEEK, 300, []),
     "mini": ("school-canteen-mini-card", WEEK[3], WEEK[4], WEEK, 440, []),
     "mini-zoom": ("school-canteen-mini-card", WEEK[3], WEEK[4], WEEK, 440, [".expand"]),
