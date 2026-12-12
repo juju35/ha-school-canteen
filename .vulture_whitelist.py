@@ -18,3 +18,6 @@ async_setup_entry  # unused function (custom_components/school_canteen/sensor.py
 _.native_value  # unused property (custom_components/school_canteen/sensor.py:43)
 _.extra_state_attributes  # unused property (custom_components/school_canteen/sensor.py:50)
 _.extra_state_attributes  # unused property (custom_components/school_canteen/sensor.py:71)
+CONFIG_SCHEMA  # unused variable (custom_components/school_canteen/__init__.py)
+async_setup  # unused function (custom_components/school_canteen/__init__.py)
+async_remove_entry  # unused function (custom_components/school_canteen/__init__.py)

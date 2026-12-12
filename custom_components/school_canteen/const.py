@@ -8,6 +8,10 @@ from typing import Final
 DOMAIN: Final = "school_canteen"
 VERSION: Final = "1.0.0"
 
+# The Lovelace card served by the integration.
+CARD_URL: Final = f"/{DOMAIN}/school-canteen-card.js"
+CARD_FILE: Final = "school-canteen-card.js"
+
 # Rennes Métropole open data portal (Opendatasoft, Explore API v2.1).
 API_BASE: Final = "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets"
 DATASET_MENUS: Final = "menus-cantines"

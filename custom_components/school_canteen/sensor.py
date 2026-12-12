@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorEntity
@@ -13,6 +14,8 @@ from .api import Meal
 from .const import UPCOMING_MEALS
 from .coordinator import CanteenConfigEntry
 from .entity import CanteenEntity
+
+SATURDAY = 5
 
 # A state is at most 255 characters long.
 MAX_STATE = 255
@@ -53,11 +56,34 @@ class _MealSensor(CanteenEntity, SensorEntity):
 
 
 class TodaySensor(_MealSensor):
-    """Today's lunch (unknown on days without lunch, with the reason in ``closed_reason``)."""
+    """Today's lunch (unknown on days without lunch, with the reason in ``closed_reason``).
+
+    The ``week`` attribute holds Monday to Friday of the school week (the coming one on weekends), for the card.
+    """
+
+    _unrecorded_attributes = frozenset({"upcoming", "course_labels", "week"})
 
     def _meal(self) -> Meal | None:
         data = self.coordinator.data
         return data.meal(dt_util.now().date()) if data else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        attributes = self.meal_attributes(self._meal())
+        data = self.coordinator.data
+        today = dt_util.now().date()
+        # Saturday and Sunday show the coming week.
+        monday = today - timedelta(days=today.weekday()) + timedelta(weeks=today.weekday() >= SATURDAY)
+        attributes["week"] = []
+        for offset in range(5):
+            day = monday + timedelta(days=offset)
+            meal = data.meal(day) if data else None
+            entry = {key: value for key, value in self.meal_attributes(meal).items() if key != "course_labels"}
+            entry["date"] = day.isoformat()
+            if meal is None:
+                entry.update(served=False, closed_reason=None)
+            attributes["week"].append(entry)
+        return attributes
 
 
 class NextSensor(_MealSensor):

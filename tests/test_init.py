@@ -58,6 +58,22 @@ async def test_today_and_next(hass: HomeAssistant, portal, entry, friday) -> Non
     assert [meal["date"] for meal in upcoming.attributes["upcoming"]] == ["2027-03-15", "2027-03-17"]
 
 
+async def test_week(hass: HomeAssistant, portal, entry, friday) -> None:
+    """Monday to Friday of the week, for the card; the coming week on weekends."""
+    await _setup(hass, entry)
+    week = hass.states.get(_entity(hass, "sensor", "today")).attributes["week"]
+    assert [day["date"] for day in week] == ["2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11", "2027-03-12"]
+    assert [day["served"] for day in week] == [False, False, False, False, True]
+    assert week[4]["main"] == "Rougail saucisse"
+    friday.move_to(datetime(2027, 3, 13, 10, 0, tzinfo=dt_util.get_default_time_zone()))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    week = hass.states.get(_entity(hass, "sensor", "today")).attributes["week"]
+    assert week[0]["date"] == "2027-03-15"
+    assert [day["served"] for day in week] == [True, False, True, False, False]
+    assert week[1]["closed_reason"] == "Férié"
+
+
 async def test_school_looked_up_by_id(hass: HomeAssistant, portal, entry, friday) -> None:
     """The school's sector is read again, and the menus of that sector are asked for."""
     await _setup(hass, entry)

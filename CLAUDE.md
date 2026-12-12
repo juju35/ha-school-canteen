@@ -23,6 +23,7 @@ pre-commit run -a
 vulture custom_components .vulture_whitelist.py --min-confidence 60
 npx --yes jscpd@5.4.2 .
 pytest
+node --test test/*.test.mjs
 ```
 
 ## Releasing — how it works here
@@ -41,6 +42,8 @@ carries the new version, updated together in one commit:
 1. `CHANGELOG.md` → add a "## X.Y.Z - YYYY-MM-DD" section at the top (`### Features` | `Fixes` | `Performance` | `Maintenance`).
 2. `custom_components/school_canteen/manifest.json` → `"version": "X.Y.Z"`.
 3. `custom_components/school_canteen/const.py` → `VERSION: Final = "X.Y.Z"`.
+4. `custom_components/school_canteen/frontend/school-canteen-card.js` → `SCHOOL_CANTEEN_CARD_VERSION = 'X.Y.Z'`
+   (checked by Version consistency and by the card tests).
 - Bump rule: `fix` → patch, `feat` → minor, breaking change → major.
 - **Bump only when what users install changes** (shipped code, translations, assets of the
   release). CI, workflows, tests, screenshots, README, lint config, CLAUDE.md: no bump, no
@@ -66,8 +69,19 @@ Tests use recorded-shape fixtures (`tests/conftest.py`): no network in tests.
 - English is the source. Keep every language in sync when a user-facing string changes.
 - Languages to keep in sync: en, fr, de, es, it, nl, pt, pl, sr, sr-Latn, ro, da, sv, bg, ru, uk, hu, sk, cs, sl, lv, el (no Irish or Maltese).
 - Integration strings: `custom_components/school_canteen/translations/*.json` (all languages).
+- Card strings: the `STRINGS` table at the top of the card file (all languages, checked by the card tests).
+
+## Card — UX & rendering
+- The card ships in `custom_components/school_canteen/frontend/` (one classic script, no build) and is registered as a
+  dashboard resource by the integration (`frontend.py`).
+- Check rendering under **WebKit/Safari**. New card or visual rework: **propose design options to choose from** first.
+- The mini-card's visual editor also exposes the full-card options its opened view uses (README "both"); complex
+  options stay YAML-only.
 
 ## Screenshots
+Rendered by `scripts/screenshots.py` (Playwright + ffmpeg, frozen animations, mock data) and committed on the PR branch
+by the Screenshots workflow as the `juju35-screenshots[bot]` App — **do not edit or commit them by hand**. English,
+light/dark twins, neutral data, one GIF per distinct animation. Comparison is exact.
 No capture that serves no purpose: every file in `screenshots/` is shown in the README, and the README shows only captures the scripts render — `scripts/check_screenshots.py` (pre-commit hook `screenshots-used`, run in CI) fails otherwise. A capture no longer shown is removed from the screenshot list and deleted; a new one is added to the README with its twin. Tests on `screenshots/` flag only orphan files, never a capture just listed and not rendered yet (the workflow commits it after the first push).
 
 ## Conventions

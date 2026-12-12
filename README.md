@@ -14,7 +14,7 @@
 
 Home Assistant integration that brings the **school canteen menus** of a school into Home Assistant:
 today's lunch, the next lunch and a calendar of every published menu, with the organic, local and
-vegetarian labels of each course.
+vegetarian labels of each course, plus a **Lovelace card** that shows today's and tomorrow's lunch side by side.
 
 It starts with the **public kindergartens and elementary schools of Rennes** (France), whose menus
 are published on the [Rennes Métropole open data portal](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/).
@@ -28,11 +28,51 @@ You pick the school to follow; add the integration once per school.
 - `sensor` **Today's lunch**: the main course as state, every course as attributes
 - `sensor` **Next lunch**: the next day with a lunch (skips weekends, holidays and public holidays), plus the next 10 lunches
 - `calendar` **Canteen menu**: one all-day event per lunch, the main course as title and every course in the description
+- **School Canteen card** (`custom:school-canteen-card`) and its **mini card**, served by the integration and added to the dashboard resources on their own: today's and tomorrow's lunch side by side, the week strip and the week grid
 - Labels of each course (organic, local, French meat, sustainable, vegetarian, EU-funded…)
 - Afternoon snack of kindergarten or elementary pupils, picked from the school type or forced in the options
 - The school's supply sector is read again at each update, so a sector change at the start of a school year is followed
 - Diagnostics (public data only, nothing to redact)
 - English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, Portuguese (European and Brazilian), Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
+
+## Screenshots
+
+Today's and tomorrow's lunch side by side, with the labels of each meal, and the week below (today in orange, the next lunch in blue).
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card.png" alt="School Canteen card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-dark.png" alt="School Canteen card, dark theme" width="400"> |
+
+**Week grid**: a click on *Week grid* shows every course of the week; a click anywhere else folds it back.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-week.png" alt="Week grid" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-week-dark.png" alt="Week grid, dark theme" width="400"> |
+
+**Day without lunch** (holiday, public holiday, training day): the reason published with the menu, and the next lunch beside it.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-no-lunch.png" alt="Day without lunch" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-no-lunch-dark.png" alt="Day without lunch, dark theme" width="400"> |
+
+**Narrow card**: the two days stack.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/narrow.png" alt="Narrow card" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/narrow-dark.png" alt="Narrow card, dark theme" width="280"> |
+
+**Mini card**: today's and the next day's main course in the header; the button at the top right opens the full card, a click elsewhere folds it back.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini.png" alt="Mini card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini-dark.png" alt="Mini card, dark theme" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini-zoom.png" alt="Mini card opened" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini-zoom-dark.png" alt="Mini card opened, dark theme" width="400"> |
+
+**Animation**: steam rises from the pot on days with a lunch (still on days without, and with *reduce motion*). The scene turns to night with a dark theme.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/steam.gif" alt="Steam animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/steam-dark.gif" alt="Steam animation, dark theme" width="400"> |
 
 ## Prerequisites
 
@@ -113,6 +153,33 @@ content: >-
   {{ lunch.attributes.starter }}, {{ lunch.state }}, {{ lunch.attributes.dessert }}
 ```
 
+## Card
+
+The integration serves the card and adds it to **Settings → Dashboards → Resources** (`/school_canteen/school-canteen-card.js`); with dashboard resources in YAML mode it is loaded on every page instead. There is nothing to copy to `/local/community/`.
+
+Add it from the card picker (**School Canteen** or **School Canteen (mini)**), or in YAML:
+
+```yaml
+type: custom:school-canteen-card
+entity: sensor.ecole_maternelle_carle_bahon_today_s_lunch
+```
+
+```yaml
+type: custom:school-canteen-mini-card
+entity: sensor.ecole_maternelle_carle_bahon_today_s_lunch
+```
+
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `entity` | both | first school | The **Today's lunch** sensor of the school; the **Next lunch** sensor of the same device is found on its own |
+| `next_entity` | both | found on the device | The **Next lunch** sensor, to override it (YAML only) |
+| `title` | both | `Canteen` | Title of the header |
+| `show_week` | both | `true` | The week strip and the week grid under the two days |
+| `show_snack` | both | `true` | The afternoon snack in the courses |
+| `illustration_theme` | both | `auto` | `auto` (night scene with a dark theme), `day` or `night` |
+
+"Both": the mini card uses the option in its opened view, and its visual editor offers it too.
+
 ## How it works
 
 Two datasets of the Rennes Métropole open data portal (Explore API v2.1, no key needed):
@@ -137,17 +204,19 @@ logger:
 
 ```bash
 pip install -r requirements_test.txt && pytest
+node --test test/*.test.mjs
+python scripts/screenshots.py   # README captures (Playwright + ffmpeg)
 ```
 
 ### Releasing
 
-1. Bump the version in `custom_components/school_canteen/manifest.json` and `const.py`
+1. Bump the version in `custom_components/school_canteen/manifest.json`, `const.py` and `SCHOOL_CANTEEN_CARD_VERSION` in the card
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-school-canteen/blob/main/CHANGELOG.md)
 3. Merge a `feat` or `fix` pull request: the **Release** workflow creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
-The integration follows the language of Home Assistant. Currently supported:
+The integration and the card follow the language of Home Assistant. Currently supported:
 
 | Language | Code |
 |---|---|
