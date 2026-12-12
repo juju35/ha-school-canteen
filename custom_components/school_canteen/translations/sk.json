@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Školská jedáleň",
+        "description": "Vyberte školu, ktorej jedálny lístok chcete sledovať. Jedálne lístky pochádzajú z portálu otvorených údajov Rennes Métropole.",
+        "data": {
+          "school_id": "Škola"
+        },
+        "data_description": {
+          "school_id": "Verejné materské a základné školy v Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Táto škola sa už sleduje.",
+      "cannot_connect": "Portál otvorených údajov Rennes Métropole je nedostupný. Skúste to neskôr.",
+      "no_schools": "Portál otvorených údajov neuvádza žiadnu školu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Olovrant",
+        "data": {
+          "snack": "Zobrazený olovrant"
+        },
+        "data_description": {
+          "snack": "Deti v materskej škole a žiaci základnej školy dostávajú rôzny olovrant. Automaticky podľa typu školy."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automaticky",
+        "kindergarten": "Materská škola",
+        "elementary": "Základná škola"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Dnešný obed",
+        "state_attributes": {
+          "date": {
+            "name": "Dátum"
+          },
+          "starter": {
+            "name": "Predjedlo"
+          },
+          "main": {
+            "name": "Hlavné jedlo"
+          },
+          "side": {
+            "name": "Príloha"
+          },
+          "dairy": {
+            "name": "Mliečny výrobok"
+          },
+          "dessert": {
+            "name": "Dezert"
+          },
+          "snack": {
+            "name": "Olovrant"
+          }
+        }
+      },
+      "next": {
+        "name": "Ďalší obed",
+        "state_attributes": {
+          "date": {
+            "name": "Dátum"
+          },
+          "starter": {
+            "name": "Predjedlo"
+          },
+          "main": {
+            "name": "Hlavné jedlo"
+          },
+          "side": {
+            "name": "Príloha"
+          },
+          "dairy": {
+            "name": "Mliečny výrobok"
+          },
+          "dessert": {
+            "name": "Dezert"
+          },
+          "snack": {
+            "name": "Olovrant"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Jedálny lístok"
+      }
+    }
+  }
+}

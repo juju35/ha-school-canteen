@@ -1,0 +1,9 @@
+{
+  "name": "School Canteen",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "school_canteen.zip",
+  "homeassistant": "2025.8.0",
+  "country": ["FR"]
+}

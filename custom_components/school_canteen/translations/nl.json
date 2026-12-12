@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Schoolkantine",
+        "description": "Kies de school waarvan je de kantinemenu's wilt volgen. De menu's komen van het open-dataportaal van Rennes Métropole.",
+        "data": {
+          "school_id": "School"
+        },
+        "data_description": {
+          "school_id": "Openbare kleuter- en basisscholen van Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze school wordt al gevolgd.",
+      "cannot_connect": "Het open-dataportaal van Rennes Métropole is niet bereikbaar. Probeer het later opnieuw.",
+      "no_schools": "Het open-dataportaal vermeldt geen enkele school."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Middagsnack",
+        "data": {
+          "snack": "Getoonde snack"
+        },
+        "data_description": {
+          "snack": "Kleuters en leerlingen van de basisschool krijgen een andere middagsnack. Automatisch volgt het type school."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatisch",
+        "kindergarten": "Kleuterschool",
+        "elementary": "Basisschool"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Lunch van vandaag",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Voorgerecht"
+          },
+          "main": {
+            "name": "Hoofdgerecht"
+          },
+          "side": {
+            "name": "Bijgerecht"
+          },
+          "dairy": {
+            "name": "Zuivel"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      },
+      "next": {
+        "name": "Volgende lunch",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Voorgerecht"
+          },
+          "main": {
+            "name": "Hoofdgerecht"
+          },
+          "side": {
+            "name": "Bijgerecht"
+          },
+          "dairy": {
+            "name": "Zuivel"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Kantinemenu"
+      }
+    }
+  }
+}

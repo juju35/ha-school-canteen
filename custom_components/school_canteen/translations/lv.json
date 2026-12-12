@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skolas ēdnīca",
+        "description": "Izvēlieties skolu, kuras ēdnīcas ēdienkartei vēlaties sekot. Ēdienkartes nāk no Rennes Métropole atvērto datu portāla.",
+        "data": {
+          "school_id": "Skola"
+        },
+        "data_description": {
+          "school_id": "Rennes publiskās pirmsskolas un sākumskolas."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Šai skolai jau sekojat.",
+      "cannot_connect": "Rennes Métropole atvērto datu portāls nav sasniedzams. Mēģiniet vēlāk.",
+      "no_schools": "Atvērto datu portālā nav nevienas skolas."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Launags",
+        "data": {
+          "snack": "Rādītais launags"
+        },
+        "data_description": {
+          "snack": "Pirmsskolas bērni un sākumskolas skolēni saņem atšķirīgu launagu. Automātiski atbilst skolas veidam."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automātiski",
+        "kindergarten": "Pirmsskola",
+        "elementary": "Sākumskola"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Šodienas pusdienas",
+        "state_attributes": {
+          "date": {
+            "name": "Datums"
+          },
+          "starter": {
+            "name": "Uzkoda"
+          },
+          "main": {
+            "name": "Pamatēdiens"
+          },
+          "side": {
+            "name": "Piedeva"
+          },
+          "dairy": {
+            "name": "Piena produkts"
+          },
+          "dessert": {
+            "name": "Deserts"
+          },
+          "snack": {
+            "name": "Launags"
+          }
+        }
+      },
+      "next": {
+        "name": "Nākamās pusdienas",
+        "state_attributes": {
+          "date": {
+            "name": "Datums"
+          },
+          "starter": {
+            "name": "Uzkoda"
+          },
+          "main": {
+            "name": "Pamatēdiens"
+          },
+          "side": {
+            "name": "Piedeva"
+          },
+          "dairy": {
+            "name": "Piena produkts"
+          },
+          "dessert": {
+            "name": "Deserts"
+          },
+          "snack": {
+            "name": "Launags"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Ēdnīcas ēdienkarte"
+      }
+    }
+  }
+}

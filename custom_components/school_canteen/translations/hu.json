@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Iskolai menza",
+        "description": "Válassza ki az iskolát, amelynek menzai étlapját követni szeretné. Az étlapok a Rennes Métropole nyílt adatportáljáról származnak.",
+        "data": {
+          "school_id": "Iskola"
+        },
+        "data_description": {
+          "school_id": "Rennes állami óvodái és általános iskolái."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ezt az iskolát már követi.",
+      "cannot_connect": "A Rennes Métropole nyílt adatportálja nem érhető el. Próbálja újra később.",
+      "no_schools": "A nyílt adatportál egyetlen iskolát sem tartalmaz."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Uzsonna",
+        "data": {
+          "snack": "Megjelenített uzsonna"
+        },
+        "data_description": {
+          "snack": "Az óvodások és az általános iskolások más uzsonnát kapnak. Az automatikus az iskola típusát követi."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatikus",
+        "kindergarten": "Óvoda",
+        "elementary": "Általános iskola"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Mai ebéd",
+        "state_attributes": {
+          "date": {
+            "name": "Dátum"
+          },
+          "starter": {
+            "name": "Előétel"
+          },
+          "main": {
+            "name": "Főétel"
+          },
+          "side": {
+            "name": "Köret"
+          },
+          "dairy": {
+            "name": "Tejtermék"
+          },
+          "dessert": {
+            "name": "Desszert"
+          },
+          "snack": {
+            "name": "Uzsonna"
+          }
+        }
+      },
+      "next": {
+        "name": "Következő ebéd",
+        "state_attributes": {
+          "date": {
+            "name": "Dátum"
+          },
+          "starter": {
+            "name": "Előétel"
+          },
+          "main": {
+            "name": "Főétel"
+          },
+          "side": {
+            "name": "Köret"
+          },
+          "dairy": {
+            "name": "Tejtermék"
+          },
+          "dessert": {
+            "name": "Desszert"
+          },
+          "snack": {
+            "name": "Uzsonna"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Menza étlapja"
+      }
+    }
+  }
+}

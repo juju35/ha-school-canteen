@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Schulkantine",
+        "description": "Wählen Sie die Schule, deren Kantinenmenüs verfolgt werden sollen. Die Menüs stammen vom Open-Data-Portal von Rennes Métropole.",
+        "data": {
+          "school_id": "Schule"
+        },
+        "data_description": {
+          "school_id": "Öffentliche Vorschulen und Grundschulen von Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Diese Schule wird bereits verfolgt.",
+      "cannot_connect": "Das Open-Data-Portal von Rennes Métropole ist nicht erreichbar. Versuchen Sie es später erneut.",
+      "no_schools": "Das Open-Data-Portal listet keine Schule."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nachmittagssnack",
+        "data": {
+          "snack": "Angezeigter Snack"
+        },
+        "data_description": {
+          "snack": "Vorschul- und Grundschulkinder bekommen unterschiedliche Nachmittagssnacks. Automatisch richtet sich nach dem Schultyp."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatisch",
+        "kindergarten": "Vorschule",
+        "elementary": "Grundschule"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Heutiges Mittagessen",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Vorspeise"
+          },
+          "main": {
+            "name": "Hauptgericht"
+          },
+          "side": {
+            "name": "Beilage"
+          },
+          "dairy": {
+            "name": "Milchprodukt"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      },
+      "next": {
+        "name": "Nächstes Mittagessen",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Vorspeise"
+          },
+          "main": {
+            "name": "Hauptgericht"
+          },
+          "side": {
+            "name": "Beilage"
+          },
+          "dairy": {
+            "name": "Milchprodukt"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Kantinenmenü"
+      }
+    }
+  }
+}

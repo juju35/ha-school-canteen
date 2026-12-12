@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "School Canteen",
+        "description": "Choose the school whose canteen menus to follow. The menus come from the Rennes Métropole open data portal.",
+        "data": {
+          "school_id": "School"
+        },
+        "data_description": {
+          "school_id": "Public kindergartens and elementary schools of Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This school is already followed.",
+      "cannot_connect": "The Rennes Métropole open data portal cannot be reached. Try again later.",
+      "no_schools": "The open data portal lists no school."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Afternoon snack",
+        "data": {
+          "snack": "Snack shown"
+        },
+        "data_description": {
+          "snack": "Kindergarten and elementary pupils get different afternoon snacks. Automatic follows the type of the school."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatic",
+        "kindergarten": "Kindergarten",
+        "elementary": "Elementary"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today's lunch",
+        "state_attributes": {
+          "date": {
+            "name": "Date"
+          },
+          "starter": {
+            "name": "Starter"
+          },
+          "main": {
+            "name": "Main course"
+          },
+          "side": {
+            "name": "Side dish"
+          },
+          "dairy": {
+            "name": "Dairy"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      },
+      "next": {
+        "name": "Next lunch",
+        "state_attributes": {
+          "date": {
+            "name": "Date"
+          },
+          "starter": {
+            "name": "Starter"
+          },
+          "main": {
+            "name": "Main course"
+          },
+          "side": {
+            "name": "Side dish"
+          },
+          "dairy": {
+            "name": "Dairy"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Canteen menu"
+      }
+    }
+  }
+}

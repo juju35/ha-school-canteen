@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mensa scolastica",
+        "description": "Scegli la scuola di cui seguire i menu della mensa. I menu provengono dal portale open data di Rennes Métropole.",
+        "data": {
+          "school_id": "Scuola"
+        },
+        "data_description": {
+          "school_id": "Scuole dell'infanzia e primarie pubbliche di Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Questa scuola è già seguita.",
+      "cannot_connect": "Il portale open data di Rennes Métropole non è raggiungibile. Riprova più tardi.",
+      "no_schools": "Il portale open data non elenca alcuna scuola."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Merenda",
+        "data": {
+          "snack": "Merenda mostrata"
+        },
+        "data_description": {
+          "snack": "Gli alunni dell'infanzia e della primaria hanno merende diverse. Automatico segue il tipo di scuola."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatico",
+        "kindergarten": "Infanzia",
+        "elementary": "Primaria"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Pranzo di oggi",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "starter": {
+            "name": "Antipasto"
+          },
+          "main": {
+            "name": "Piatto principale"
+          },
+          "side": {
+            "name": "Contorno"
+          },
+          "dairy": {
+            "name": "Latticino"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Merenda"
+          }
+        }
+      },
+      "next": {
+        "name": "Prossimo pranzo",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "starter": {
+            "name": "Antipasto"
+          },
+          "main": {
+            "name": "Piatto principale"
+          },
+          "side": {
+            "name": "Contorno"
+          },
+          "dairy": {
+            "name": "Latticino"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Merenda"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Menu della mensa"
+      }
+    }
+  }
+}

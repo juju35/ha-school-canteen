@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stołówka szkolna",
+        "description": "Wybierz szkołę, której jadłospisy stołówki chcesz śledzić. Jadłospisy pochodzą z portalu otwartych danych Rennes Métropole.",
+        "data": {
+          "school_id": "Szkoła"
+        },
+        "data_description": {
+          "school_id": "Publiczne przedszkola i szkoły podstawowe w Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ta szkoła jest już śledzona.",
+      "cannot_connect": "Portal otwartych danych Rennes Métropole jest niedostępny. Spróbuj ponownie później.",
+      "no_schools": "Portal otwartych danych nie zawiera żadnej szkoły."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Podwieczorek",
+        "data": {
+          "snack": "Wyświetlany podwieczorek"
+        },
+        "data_description": {
+          "snack": "Dzieci z przedszkola i uczniowie szkoły podstawowej dostają różne podwieczorki. Automatycznie zależy od typu szkoły."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatycznie",
+        "kindergarten": "Przedszkole",
+        "elementary": "Szkoła podstawowa"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Dzisiejszy obiad",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "starter": {
+            "name": "Przystawka"
+          },
+          "main": {
+            "name": "Danie główne"
+          },
+          "side": {
+            "name": "Dodatek"
+          },
+          "dairy": {
+            "name": "Nabiał"
+          },
+          "dessert": {
+            "name": "Deser"
+          },
+          "snack": {
+            "name": "Podwieczorek"
+          }
+        }
+      },
+      "next": {
+        "name": "Następny obiad",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "starter": {
+            "name": "Przystawka"
+          },
+          "main": {
+            "name": "Danie główne"
+          },
+          "side": {
+            "name": "Dodatek"
+          },
+          "dairy": {
+            "name": "Nabiał"
+          },
+          "dessert": {
+            "name": "Deser"
+          },
+          "snack": {
+            "name": "Podwieczorek"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Jadłospis stołówki"
+      }
+    }
+  }
+}

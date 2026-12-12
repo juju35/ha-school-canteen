@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cantina escolar",
+        "description": "Escolha a escola cujas ementas da cantina pretende seguir. As ementas vêm do portal de dados abertos de Rennes Métropole.",
+        "data": {
+          "school_id": "Escola"
+        },
+        "data_description": {
+          "school_id": "Jardins de infância e escolas primárias públicas de Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Esta escola já é seguida.",
+      "cannot_connect": "Não é possível aceder ao portal de dados abertos de Rennes Métropole. Tente mais tarde.",
+      "no_schools": "O portal de dados abertos não lista nenhuma escola."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lanche",
+        "data": {
+          "snack": "Lanche mostrado"
+        },
+        "data_description": {
+          "snack": "Os alunos do jardim de infância e do ensino primário têm lanches diferentes. Automático segue o tipo de escola."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automático",
+        "kindergarten": "Jardim de infância",
+        "elementary": "Primário"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Almoço de hoje",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "starter": {
+            "name": "Entrada"
+          },
+          "main": {
+            "name": "Prato principal"
+          },
+          "side": {
+            "name": "Acompanhamento"
+          },
+          "dairy": {
+            "name": "Lacticínio"
+          },
+          "dessert": {
+            "name": "Sobremesa"
+          },
+          "snack": {
+            "name": "Lanche"
+          }
+        }
+      },
+      "next": {
+        "name": "Próximo almoço",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "starter": {
+            "name": "Entrada"
+          },
+          "main": {
+            "name": "Prato principal"
+          },
+          "side": {
+            "name": "Acompanhamento"
+          },
+          "dairy": {
+            "name": "Lacticínio"
+          },
+          "dessert": {
+            "name": "Sobremesa"
+          },
+          "snack": {
+            "name": "Lanche"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Ementa da cantina"
+      }
+    }
+  }
+}

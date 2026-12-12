@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skolmatsal",
+        "description": "Välj den skola vars matsedlar du vill följa. Matsedlarna kommer från Rennes Métropoles portal för öppna data.",
+        "data": {
+          "school_id": "Skola"
+        },
+        "data_description": {
+          "school_id": "Offentliga förskolor och grundskolor i Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Den här skolan följs redan.",
+      "cannot_connect": "Rennes Métropoles portal för öppna data går inte att nå. Försök igen senare.",
+      "no_schools": "Portalen för öppna data listar ingen skola."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mellanmål",
+        "data": {
+          "snack": "Visat mellanmål"
+        },
+        "data_description": {
+          "snack": "Barn i förskola och grundskola får olika mellanmål. Automatiskt följer skoltypen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatiskt",
+        "kindergarten": "Förskola",
+        "elementary": "Grundskola"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Dagens lunch",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Förrätt"
+          },
+          "main": {
+            "name": "Huvudrätt"
+          },
+          "side": {
+            "name": "Tillbehör"
+          },
+          "dairy": {
+            "name": "Mejeriprodukt"
+          },
+          "dessert": {
+            "name": "Efterrätt"
+          },
+          "snack": {
+            "name": "Mellanmål"
+          }
+        }
+      },
+      "next": {
+        "name": "Nästa lunch",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Förrätt"
+          },
+          "main": {
+            "name": "Huvudrätt"
+          },
+          "side": {
+            "name": "Tillbehör"
+          },
+          "dairy": {
+            "name": "Mejeriprodukt"
+          },
+          "dessert": {
+            "name": "Efterrätt"
+          },
+          "snack": {
+            "name": "Mellanmål"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Matsedel"
+      }
+    }
+  }
+}

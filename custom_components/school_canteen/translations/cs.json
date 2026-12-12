@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Školní jídelna",
+        "description": "Vyberte školu, jejíž jídelníček chcete sledovat. Jídelníčky pocházejí z portálu otevřených dat Rennes Métropole.",
+        "data": {
+          "school_id": "Škola"
+        },
+        "data_description": {
+          "school_id": "Veřejné mateřské a základní školy v Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Tato škola se už sleduje.",
+      "cannot_connect": "Portál otevřených dat Rennes Métropole je nedostupný. Zkuste to později.",
+      "no_schools": "Portál otevřených dat neuvádí žádnou školu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Svačina",
+        "data": {
+          "snack": "Zobrazená svačina"
+        },
+        "data_description": {
+          "snack": "Děti v mateřské škole a žáci základní školy dostávají jinou odpolední svačinu. Automaticky podle typu školy."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automaticky",
+        "kindergarten": "Mateřská škola",
+        "elementary": "Základní škola"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Dnešní oběd",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Předkrm"
+          },
+          "main": {
+            "name": "Hlavní jídlo"
+          },
+          "side": {
+            "name": "Příloha"
+          },
+          "dairy": {
+            "name": "Mléčný výrobek"
+          },
+          "dessert": {
+            "name": "Dezert"
+          },
+          "snack": {
+            "name": "Svačina"
+          }
+        }
+      },
+      "next": {
+        "name": "Příští oběd",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Předkrm"
+          },
+          "main": {
+            "name": "Hlavní jídlo"
+          },
+          "side": {
+            "name": "Příloha"
+          },
+          "dairy": {
+            "name": "Mléčný výrobek"
+          },
+          "dessert": {
+            "name": "Dezert"
+          },
+          "snack": {
+            "name": "Svačina"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Jídelníček"
+      }
+    }
+  }
+}
