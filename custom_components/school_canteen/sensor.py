@@ -72,6 +72,9 @@ class TodaySensor(_MealSensor):
         attributes = self.meal_attributes(self._meal())
         data = self.coordinator.data
         today = dt_util.now().date()
+        if attributes["date"] is None:
+            # No menu for today (weekend, nothing published): the day itself, for the card.
+            attributes.update(date=today.isoformat(), served=False, closed_reason=None)
         # Saturday and Sunday show the coming week.
         monday = today - timedelta(days=today.weekday()) + timedelta(weeks=today.weekday() >= SATURDAY)
         attributes["week"] = []

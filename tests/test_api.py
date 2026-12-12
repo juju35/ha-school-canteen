@@ -64,6 +64,36 @@ def test_closed_day() -> None:
     assert meal.labels() == []
 
 
+def test_closed_word_in_every_course() -> None:
+    """The portal puts "FERIE" in every course of a public holiday, with "VACANCES" as day comment."""
+    fields = ("entree", "plat", "legumes", "laitage", "dessert", "gouter")
+    record = menu("2026-12-25", ouverture="VACANCES", **dict.fromkeys(fields, "FERIE"), code_entree="FERIE")
+    meal = parse_meal(record)
+    assert not meal.served
+    assert meal.closed_reason == "Férié"
+    assert meal.dishes == {}
+    assert meal.labels() == []
+
+
+def test_sentence_in_every_course() -> None:
+    """ "Repas de fin d'année" in every course and in the code fields: shown once, no labels."""
+    text = "Repas de fin d'année"
+    fields = ("entree", "plat", "legumes", "laitage", "dessert", "gouter")
+    codes = ("code_entree", "code_plat", "code_legumes", "code_laitage", "code_dessert", "code_gouter")
+    meal = parse_meal(
+        menu("2026-12-17", ouverture=text, gouter_02=None, **dict.fromkeys(fields, text), **dict.fromkeys(codes, text))
+    )
+    assert meal.served
+    assert list(meal.dishes) == ["main"]
+    assert meal.dishes["main"].name == text
+    assert meal.labels() == []
+
+
+@pytest.mark.parametrize("codes", ["Repas de fin d'année", "FERIE", "Férié"])
+def test_not_codes(codes) -> None:
+    assert parse_labels(codes) == []
+
+
 def test_bad_date() -> None:
     assert parse_meal({"plat": "x"}) is None
     assert parse_meal({"date": "soon"}) is None

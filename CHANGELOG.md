@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 - 2026-12-12
+
+### Fixes
+- A day whose courses all say "FERIE" (or "VACANCES", "FERME"…) is a day without lunch, with that reason, instead of a lunch made of "FERIE".
+- Label codes: a code field holding a sentence ("Repas de fin d'année") or a closing word no longer gives labels such as `repas` or `de`; a text repeated in every course is shown once, as the main course.
+- Card: on Saturday and Sunday the two columns show the next two lunches (Monday and Tuesday), and the week strip is titled "Next week".
+- Today's lunch sensor: `date` is today's date on a day without menu (it was empty).
+
 ## 1.0.0 - 2026-12-12
 
 ### Features
