@@ -24,11 +24,32 @@
         "data": {
           "kind": "Ementa"
         }
+      },
+      "other": {
+        "title": "Outro município (formato nacional)",
+        "description": "Endereço do ficheiro do município no formato nacional «menus collectifs» (CSV), tal como indicado no seu portal de dados abertos.",
+        "data": {
+          "csv_url": "Endereço do ficheiro de ementas"
+        },
+        "data_description": {
+          "csv_url": "Um ficheiro CSV no formato nacional «menus collectifs»."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Escolha a cantina escolar e os alunos a seguir: cada cantina serve os seus alunos do pré-escolar e do primário.",
+        "data": {
+          "school_id": "Escola"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Este endereço não fornece um ficheiro de ementas no formato nacional.",
+      "no_kitchens": "O ficheiro não contém nenhuma cantina escolar."
     },
     "abort": {
       "already_configured": "Esta escola já é seguida.",
-      "cannot_connect": "Não é possível aceder ao portal de dados abertos de Rennes Métropole. Tente mais tarde.",
+      "cannot_connect": "Não é possível aceder ao portal de dados abertos. Tente mais tarde.",
       "no_schools": "O portal de dados abertos não lista nenhuma escola."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Lanche",
         "data": {
-          "snack": "Lanche mostrado"
+          "snack": "Lanche mostrado",
+          "csv_url": "Endereço do ficheiro de ementas"
         },
         "data_description": {
-          "snack": "Os alunos do jardim de infância e do ensino primário têm lanches diferentes. Automático segue o tipo de escola."
+          "snack": "Os alunos do jardim de infância e do ensino primário têm lanches diferentes. Automático segue o tipo de escola.",
+          "csv_url": "Deixe vazio para manter o endereço escolhido ao adicionar a escola."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Introduza um endereço que comece por https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Ementas da cantina inacessíveis: {school}",
+      "description": "As ementas de {school} não puderam ser lidas há um dia. A fonte ({publisher}) pode tê-las movido: verifique {url}. Para um município no formato nacional, introduza o novo endereço do ficheiro nas opções da integração."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Outro município (formato nacional)"
       }
     },
     "kind": {

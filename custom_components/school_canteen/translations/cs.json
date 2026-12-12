@@ -24,11 +24,32 @@
         "data": {
           "kind": "Jídelníček"
         }
+      },
+      "other": {
+        "title": "Jiná obec (národní formát)",
+        "description": "Adresa souboru obce v národním formátu „menus collectifs“ (CSV), jak je uvedena na jejím portálu otevřených dat.",
+        "data": {
+          "csv_url": "Adresa souboru jídelníčků"
+        },
+        "data_description": {
+          "csv_url": "Soubor CSV v národním formátu „menus collectifs“."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Vyberte školní jídelnu a žáky ke sledování: každá jídelna obsluhuje své předškoláky a žáky základní školy.",
+        "data": {
+          "school_id": "Škola"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Na této adrese není soubor jídelníčků v národním formátu.",
+      "no_kitchens": "Soubor neobsahuje žádnou školní jídelnu."
     },
     "abort": {
       "already_configured": "Tato škola se už sleduje.",
-      "cannot_connect": "Portál otevřených dat Rennes Métropole je nedostupný. Zkuste to později.",
+      "cannot_connect": "Portál otevřených dat je nedostupný. Zkuste to později.",
       "no_schools": "Portál otevřených dat neuvádí žádnou školu."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Svačina",
         "data": {
-          "snack": "Zobrazená svačina"
+          "snack": "Zobrazená svačina",
+          "csv_url": "Adresa souboru jídelníčků"
         },
         "data_description": {
-          "snack": "Děti v mateřské škole a žáci základní školy dostávají jinou odpolední svačinu. Automaticky podle typu školy."
+          "snack": "Děti v mateřské škole a žáci základní školy dostávají jinou odpolední svačinu. Automaticky podle typu školy.",
+          "csv_url": "Ponechte prázdné pro zachování adresy zvolené při přidání školy."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Zadejte adresu začínající https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Jídelníčky jídelny jsou nedostupné: {school}",
+      "description": "Jídelníčky {school} se už den nedaří načíst. Zdroj ({publisher}) je možná přesunul: zkontrolujte {url}. U obce v národním formátu zadejte novou adresu souboru v možnostech integrace."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Jiná obec (národní formát)"
       }
     },
     "kind": {

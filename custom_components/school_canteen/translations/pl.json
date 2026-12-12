@@ -24,11 +24,32 @@
         "data": {
           "kind": "Jadłospis"
         }
+      },
+      "other": {
+        "title": "Inna gmina (format krajowy)",
+        "description": "Adres pliku gminy w krajowym formacie „menus collectifs” (CSV), podany na jej portalu otwartych danych.",
+        "data": {
+          "csv_url": "Adres pliku jadłospisów"
+        },
+        "data_description": {
+          "csv_url": "Plik CSV w krajowym formacie „menus collectifs”."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Wybierz stołówkę szkolną i uczniów do śledzenia: każda stołówka obsługuje swoje przedszkolaki i uczniów szkoły podstawowej.",
+        "data": {
+          "school_id": "Szkoła"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Pod tym adresem nie ma pliku jadłospisów w formacie krajowym.",
+      "no_kitchens": "Plik nie zawiera żadnej stołówki szkolnej."
     },
     "abort": {
       "already_configured": "Ta szkoła jest już śledzona.",
-      "cannot_connect": "Portal otwartych danych Rennes Métropole jest niedostępny. Spróbuj ponownie później.",
+      "cannot_connect": "Portal otwartych danych jest niedostępny. Spróbuj później.",
       "no_schools": "Portal otwartych danych nie zawiera żadnej szkoły."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Podwieczorek",
         "data": {
-          "snack": "Wyświetlany podwieczorek"
+          "snack": "Wyświetlany podwieczorek",
+          "csv_url": "Adres pliku jadłospisów"
         },
         "data_description": {
-          "snack": "Dzieci z przedszkola i uczniowie szkoły podstawowej dostają różne podwieczorki. Automatycznie zależy od typu szkoły."
+          "snack": "Dzieci z przedszkola i uczniowie szkoły podstawowej dostają różne podwieczorki. Automatycznie zależy od typu szkoły.",
+          "csv_url": "Pozostaw puste, aby zachować adres wybrany przy dodawaniu szkoły."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Wpisz adres zaczynający się od https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Jadłospisy stołówki niedostępne: {school}",
+      "description": "Jadłospisów {school} nie udało się odczytać od doby. Źródło ({publisher}) mogło je przenieść: sprawdź {url}. W przypadku gminy w formacie krajowym wpisz nowy adres pliku w opcjach integracji."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Inna gmina (format krajowy)"
       }
     },
     "kind": {

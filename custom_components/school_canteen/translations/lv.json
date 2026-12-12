@@ -24,11 +24,32 @@
         "data": {
           "kind": "Ēdienkarte"
         }
+      },
+      "other": {
+        "title": "Cita pašvaldība (nacionālais formāts)",
+        "description": "Pašvaldības faila adrese nacionālajā formātā “menus collectifs” (CSV), kā norādīts tās atvērto datu portālā.",
+        "data": {
+          "csv_url": "Ēdienkaršu faila adrese"
+        },
+        "data_description": {
+          "csv_url": "CSV fails nacionālajā formātā “menus collectifs”."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Izvēlieties skolas virtuvi un skolēnus, kam sekot: katra virtuve apkalpo savus pirmsskolas un sākumskolas bērnus.",
+        "data": {
+          "school_id": "Skola"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Šajā adresē nav ēdienkaršu faila nacionālajā formātā.",
+      "no_kitchens": "Failā nav nevienas skolas virtuves."
     },
     "abort": {
       "already_configured": "Šai skolai jau sekojat.",
-      "cannot_connect": "Rennes Métropole atvērto datu portāls nav sasniedzams. Mēģiniet vēlāk.",
+      "cannot_connect": "Atvērto datu portāls nav pieejams. Mēģiniet vēlāk.",
       "no_schools": "Atvērto datu portālā nav nevienas skolas."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Launags",
         "data": {
-          "snack": "Rādītais launags"
+          "snack": "Rādītais launags",
+          "csv_url": "Ēdienkaršu faila adrese"
         },
         "data_description": {
-          "snack": "Pirmsskolas bērni un sākumskolas skolēni saņem atšķirīgu launagu. Automātiski atbilst skolas veidam."
+          "snack": "Pirmsskolas bērni un sākumskolas skolēni saņem atšķirīgu launagu. Automātiski atbilst skolas veidam.",
+          "csv_url": "Atstājiet tukšu, lai saglabātu adresi, kas izvēlēta, pievienojot skolu."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Ievadiet adresi, kas sākas ar https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Ēdnīcas ēdienkartes nav pieejamas: {school}",
+      "description": "{school} ēdienkartes nav izdevies nolasīt jau dienu. Avots ({publisher}) tās, iespējams, ir pārvietojis: pārbaudiet {url}. Pašvaldībai nacionālajā formātā ievadiet jauno faila adresi integrācijas opcijās."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Cita pašvaldība (nacionālais formāts)"
       }
     },
     "kind": {

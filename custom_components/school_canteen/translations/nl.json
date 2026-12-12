@@ -24,11 +24,32 @@
         "data": {
           "kind": "Menu"
         }
+      },
+      "other": {
+        "title": "Andere gemeente (nationaal formaat)",
+        "description": "Adres van het bestand van de gemeente in het nationale formaat \"menus collectifs\" (CSV), zoals vermeld op haar open-dataportaal.",
+        "data": {
+          "csv_url": "Adres van het menubestand"
+        },
+        "data_description": {
+          "csv_url": "Een CSV-bestand in het nationale formaat \"menus collectifs\"."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Kies de schoolkeuken en de leerlingen om te volgen: elke keuken bedient haar kleuters en basisschoolleerlingen.",
+        "data": {
+          "school_id": "School"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Dit adres geeft geen menubestand in het nationale formaat.",
+      "no_kitchens": "Het bestand bevat geen schoolkeuken."
     },
     "abort": {
       "already_configured": "Deze school wordt al gevolgd.",
-      "cannot_connect": "Het open-dataportaal van Rennes Métropole is niet bereikbaar. Probeer het later opnieuw.",
+      "cannot_connect": "Het open-dataportaal is niet bereikbaar. Probeer het later opnieuw.",
       "no_schools": "Het open-dataportaal vermeldt geen enkele school."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Middagsnack",
         "data": {
-          "snack": "Getoonde snack"
+          "snack": "Getoonde snack",
+          "csv_url": "Adres van het menubestand"
         },
         "data_description": {
-          "snack": "Kleuters en leerlingen van de basisschool krijgen een andere middagsnack. Automatisch volgt het type school."
+          "snack": "Kleuters en leerlingen van de basisschool krijgen een andere middagsnack. Automatisch volgt het type school.",
+          "csv_url": "Laat leeg om het adres te behouden dat bij het toevoegen van de school is gekozen."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Voer een adres in dat begint met https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Schoolmenu's onbereikbaar: {school}",
+      "description": "De menu's van {school} konden al een dag niet worden gelezen. De bron ({publisher}) heeft ze mogelijk verplaatst: controleer {url}. Voor een gemeente met het nationale formaat voert u het nieuwe bestandsadres in bij de opties van de integratie."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Andere gemeente (nationaal formaat)"
       }
     },
     "kind": {

@@ -12,7 +12,7 @@ COMPONENT = Path(__file__).parent.parent / "custom_components" / "school_canteen
 TRANSLATIONS = COMPONENT / "translations"
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 # Brand and product names stay in Latin letters in the Cyrillic file.
-_BRANDS = re.compile(r"\b(?:Rennes Métropole|Rennes|Toulouse)\b")
+_BRANDS = re.compile(r"\b(?:Rennes Métropole|Rennes|Toulouse|La Rochelle|menus collectifs|CSV|https)\b")
 
 
 def _flatten(data: dict, prefix: str = "") -> dict[str, str]:
@@ -62,9 +62,9 @@ def test_parity(lang: str) -> None:
 
 
 def test_serbian_cyrillic_has_no_latin() -> None:
-    """sr is Cyrillic only, apart from brand names."""
+    """sr is Cyrillic only, apart from brand names and placeholders."""
     for key, text in _load("sr").items():
-        assert not re.search(r"[A-Za-z]", _BRANDS.sub("", text)), key
+        assert not re.search(r"[A-Za-z]", _BRANDS.sub("", PLACEHOLDER.sub("", text))), key
 
 
 def test_serbian_latin_has_no_cyrillic() -> None:

@@ -24,11 +24,32 @@
         "data": {
           "kind": "Menu"
         }
+      },
+      "other": {
+        "title": "Another town (national format)",
+        "description": "Address of the town's file in the national \"menus collectifs\" format (CSV), as given on its open data portal.",
+        "data": {
+          "csv_url": "Menus file address"
+        },
+        "data_description": {
+          "csv_url": "A CSV file in the national \"menus collectifs\" format."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Choose the school kitchen and the pupils to follow: each kitchen serves its kindergarten and its elementary pupils.",
+        "data": {
+          "school_id": "School"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "This address does not give a menus file in the national format.",
+      "no_kitchens": "The file lists no school kitchen."
     },
     "abort": {
       "already_configured": "This school is already followed.",
-      "cannot_connect": "The Rennes Métropole open data portal cannot be reached. Try again later.",
+      "cannot_connect": "The open data portal cannot be reached. Try again later.",
       "no_schools": "The open data portal lists no school."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Afternoon snack",
         "data": {
-          "snack": "Snack shown"
+          "snack": "Snack shown",
+          "csv_url": "Menus file address"
         },
         "data_description": {
-          "snack": "Kindergarten and elementary pupils get different afternoon snacks. Automatic follows the type of the school."
+          "snack": "Kindergarten and elementary pupils get different afternoon snacks. Automatic follows the type of the school.",
+          "csv_url": "Leave empty to keep the address chosen when the school was added."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Enter an address starting with https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Canteen menus unreachable: {school}",
+      "description": "The menus of {school} could not be read for a day. The source ({publisher}) may have moved them: check {url}. For a town publishing the national format, enter the new file address in the integration's options."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Another town (national format)"
       }
     },
     "kind": {

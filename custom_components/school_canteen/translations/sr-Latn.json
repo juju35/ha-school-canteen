@@ -24,11 +24,32 @@
         "data": {
           "kind": "Jelovnik"
         }
+      },
+      "other": {
+        "title": "Druga opština (nacionalni format)",
+        "description": "Adresa datoteke opštine u nacionalnom formatu „menus collectifs“ (CSV), kako je navedena na njenom portalu otvorenih podataka.",
+        "data": {
+          "csv_url": "Adresa datoteke jelovnika"
+        },
+        "data_description": {
+          "csv_url": "CSV datoteka u nacionalnom formatu „menus collectifs“."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Izaberite školsku kuhinju i učenike koje ćete pratiti: svaka kuhinja služi svoje vrtićke i osnovnoškolske učenike.",
+        "data": {
+          "school_id": "Škola"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Na ovoj adresi nema datoteke jelovnika u nacionalnom formatu.",
+      "no_kitchens": "Datoteka ne sadrži nijednu školsku kuhinju."
     },
     "abort": {
       "already_configured": "Ova škola se već prati.",
-      "cannot_connect": "Portal otvorenih podataka Rennes Métropole nije dostupan. Pokušajte ponovo kasnije.",
+      "cannot_connect": "Portal otvorenih podataka nije dostupan. Pokušajte kasnije.",
       "no_schools": "Portal otvorenih podataka ne navodi nijednu školu."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Užina",
         "data": {
-          "snack": "Prikazana užina"
+          "snack": "Prikazana užina",
+          "csv_url": "Adresa datoteke jelovnika"
         },
         "data_description": {
-          "snack": "Deca u vrtiću i učenici osnovne škole dobijaju različitu užinu. Automatski prati vrstu škole."
+          "snack": "Deca u vrtiću i učenici osnovne škole dobijaju različitu užinu. Automatski prati vrstu škole.",
+          "csv_url": "Ostavite prazno da biste zadržali adresu izabranu pri dodavanju škole."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Unesite adresu koja počinje sa https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Jelovnici menze nisu dostupni: {school}",
+      "description": "Jelovnici za {school} ne mogu da se pročitaju već jedan dan. Izvor ({publisher}) ih je možda premestio: proverite {url}. Za opštinu u nacionalnom formatu unesite novu adresu datoteke u opcijama integracije."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Druga opština (nacionalni format)"
       }
     },
     "kind": {

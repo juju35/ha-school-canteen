@@ -24,11 +24,32 @@
         "data": {
           "kind": "Menú"
         }
+      },
+      "other": {
+        "title": "Otro municipio (formato nacional)",
+        "description": "Dirección del archivo del municipio en el formato nacional «menus collectifs» (CSV), tal como figura en su portal de datos abiertos.",
+        "data": {
+          "csv_url": "Dirección del archivo de menús"
+        },
+        "data_description": {
+          "csv_url": "Un archivo CSV en el formato nacional «menus collectifs»."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Elija el comedor escolar y los alumnos a seguir: cada comedor atiende a sus alumnos de infantil y de primaria.",
+        "data": {
+          "school_id": "Escuela"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Esta dirección no ofrece un archivo de menús en el formato nacional.",
+      "no_kitchens": "El archivo no contiene ningún comedor escolar."
     },
     "abort": {
       "already_configured": "Esta escuela ya se sigue.",
-      "cannot_connect": "No se puede acceder al portal de datos abiertos de Rennes Métropole. Inténtelo más tarde.",
+      "cannot_connect": "No se puede acceder al portal de datos abiertos. Inténtelo más tarde.",
       "no_schools": "El portal de datos abiertos no incluye ninguna escuela."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Merienda",
         "data": {
-          "snack": "Merienda mostrada"
+          "snack": "Merienda mostrada",
+          "csv_url": "Dirección del archivo de menús"
         },
         "data_description": {
-          "snack": "Los alumnos de infantil y de primaria tienen meriendas distintas. Automático sigue el tipo de escuela."
+          "snack": "Los alumnos de infantil y de primaria tienen meriendas distintas. Automático sigue el tipo de escuela.",
+          "csv_url": "Déjelo vacío para mantener la dirección elegida al añadir la escuela."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Introduzca una dirección que empiece por https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Menús del comedor inaccesibles: {school}",
+      "description": "Los menús de {school} no se han podido leer desde hace un día. Es posible que la fuente ({publisher}) los haya movido: compruebe {url}. Para un municipio con el formato nacional, introduzca la nueva dirección del archivo en las opciones de la integración."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Otro municipio (formato nacional)"
       }
     },
     "kind": {

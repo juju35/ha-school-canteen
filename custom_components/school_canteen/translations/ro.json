@@ -24,11 +24,32 @@
         "data": {
           "kind": "Meniu"
         }
+      },
+      "other": {
+        "title": "Altă localitate (format național)",
+        "description": "Adresa fișierului localității în formatul național „menus collectifs” (CSV), așa cum apare pe portalul său de date deschise.",
+        "data": {
+          "csv_url": "Adresa fișierului de meniuri"
+        },
+        "data_description": {
+          "csv_url": "Un fișier CSV în formatul național „menus collectifs”."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
+        "description": "Alegeți cantina școlară și elevii de urmărit: fiecare cantină servește preșcolarii și elevii de la primar.",
+        "data": {
+          "school_id": "Școală"
+        }
       }
+    },
+    "error": {
+      "invalid_file": "Această adresă nu oferă un fișier de meniuri în formatul național.",
+      "no_kitchens": "Fișierul nu conține nicio cantină școlară."
     },
     "abort": {
       "already_configured": "Această școală este deja urmărită.",
-      "cannot_connect": "Portalul de date deschise Rennes Métropole nu poate fi accesat. Încercați mai târziu.",
+      "cannot_connect": "Portalul de date deschise nu poate fi accesat. Încercați mai târziu.",
       "no_schools": "Portalul de date deschise nu listează nicio școală."
     }
   },
@@ -37,12 +58,23 @@
       "init": {
         "title": "Gustare",
         "data": {
-          "snack": "Gustare afișată"
+          "snack": "Gustare afișată",
+          "csv_url": "Adresa fișierului de meniuri"
         },
         "data_description": {
-          "snack": "Copiii de la grădiniță și elevii din ciclul primar primesc gustări diferite. Automat urmează tipul școlii."
+          "snack": "Copiii de la grădiniță și elevii din ciclul primar primesc gustări diferite. Automat urmează tipul școlii.",
+          "csv_url": "Lăsați gol pentru a păstra adresa aleasă la adăugarea școlii."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Introduceți o adresă care începe cu https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Meniurile cantinei sunt inaccesibile: {school}",
+      "description": "Meniurile pentru {school} nu au putut fi citite de o zi. Sursa ({publisher}) le-a mutat poate: verificați {url}. Pentru o localitate cu formatul național, introduceți noua adresă a fișierului în opțiunile integrării."
     }
   },
   "selector": {
@@ -56,7 +88,9 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle",
+        "other": "Altă localitate (format național)"
       }
     },
     "kind": {
