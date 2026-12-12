@@ -18,6 +18,7 @@ from homeassistant.helpers.selector import (
 from .api import ApiError, RennesCanteenApi, School
 from .const import (
     CITIES,
+    CITY_LA_ROCHELLE,
     CITY_RENNES,
     CITY_TOULOUSE,
     CONF_CITY,
@@ -32,12 +33,18 @@ from .const import (
     SNACK_AUTO,
     SNACK_CHOICES,
 )
+from .larochelle import LaRochelleCanteenApi
 
 TOULOUSE_TITLES = {KIND_KINDERGARTEN: "Toulouse – maternelles", KIND_ELEMENTARY: "Toulouse – élémentaires"}
+KIND_NAMES = {KIND_KINDERGARTEN: "maternelle", KIND_ELEMENTARY: "élémentaire"}
 
 
 def unique_id(school_id: int) -> str:
     return f"rennes_{school_id}"
+
+
+def la_rochelle_id(school: School) -> str:
+    return f"{CITY_LA_ROCHELLE}_{school.id}_{school.kind}"
 
 
 class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -47,12 +54,15 @@ class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._schools: dict[str, School] = {}
+        self._kitchens: dict[str, School] = {}
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """The city of the school."""
         if user_input is not None:
             if user_input[CONF_CITY] == CITY_TOULOUSE:
                 return await self.async_step_toulouse()
+            if user_input[CONF_CITY] == CITY_LA_ROCHELLE:
+                return await self.async_step_la_rochelle()
             return await self.async_step_school()
         return self.async_show_form(
             step_id="user",
@@ -88,6 +98,53 @@ class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_KIND, default=KIND_ELEMENTARY): SelectSelector(
                         SelectSelectorConfig(options=[KIND_KINDERGARTEN, KIND_ELEMENTARY], translation_key=CONF_KIND)
+                    )
+                }
+            ),
+        )
+
+    async def async_step_la_rochelle(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """A school kitchen of La Rochelle, for its kindergarten or its elementary pupils."""
+        if not self._kitchens:
+            try:
+                kitchens = await LaRochelleCanteenApi(async_get_clientsession(self.hass)).async_schools()
+            except ApiError:
+                return self.async_abort(reason="cannot_connect")
+            if not kitchens:
+                return self.async_abort(reason="no_schools")
+            self._kitchens = {la_rochelle_id(school): school for school in kitchens}
+
+        if user_input is not None:
+            key = user_input[CONF_SCHOOL_ID]
+            school = self._kitchens[key]
+            await self.async_set_unique_id(key)
+            self._abort_if_unique_id_configured()
+            title = f"{school.name} – {KIND_NAMES[school.kind]}"
+            return self.async_create_entry(
+                title=title,
+                data={
+                    CONF_CITY: CITY_LA_ROCHELLE,
+                    CONF_SCHOOL_ID: school.id,
+                    CONF_SCHOOL_NAME: title,
+                    CONF_SECTOR: 0,
+                    CONF_KIND: school.kind,
+                },
+            )
+
+        followed = {entry.unique_id for entry in self._async_current_entries()}
+        options = [
+            SelectOptionDict(value=key, label=f"{school.name} – {KIND_NAMES[school.kind]}")
+            for key, school in self._kitchens.items()
+            if key not in followed
+        ]
+        if not options:
+            return self.async_abort(reason="already_configured")
+        return self.async_show_form(
+            step_id="la_rochelle",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_SCHOOL_ID): SelectSelector(
+                        SelectSelectorConfig(options=options, mode=SelectSelectorMode.DROPDOWN, sort=True)
                     )
                 }
             ),

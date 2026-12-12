@@ -24,6 +24,13 @@
         "data": {
           "kind": "Јеловник"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Изаберите школску кухињу и ученике које ћете пратити: свака кухиња служи своје вртићке и основношколске ученике.",
+        "data": {
+          "school_id": "Школа"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {

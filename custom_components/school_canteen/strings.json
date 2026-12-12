@@ -24,6 +24,13 @@
         "data": {
           "kind": "Menu"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Choose the school kitchen and the pupils to follow: each kitchen serves its kindergarten and its elementary pupils.",
+        "data": {
+          "school_id": "School"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {

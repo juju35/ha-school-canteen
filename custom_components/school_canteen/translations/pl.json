@@ -24,6 +24,13 @@
         "data": {
           "kind": "Jadłospis"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Wybierz stołówkę szkolną i uczniów do śledzenia: każda stołówka obsługuje swoje przedszkolaki i uczniów szkoły podstawowej.",
+        "data": {
+          "school_id": "Szkoła"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {

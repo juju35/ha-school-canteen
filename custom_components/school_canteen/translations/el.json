@@ -24,6 +24,13 @@
         "data": {
           "kind": "Μενού"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Επιλέξτε το σχολικό εστιατόριο και τους μαθητές που θα παρακολουθείτε: κάθε εστιατόριο εξυπηρετεί τους μαθητές του νηπιαγωγείου και του δημοτικού.",
+        "data": {
+          "school_id": "Σχολείο"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {

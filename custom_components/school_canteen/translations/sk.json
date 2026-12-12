@@ -24,6 +24,13 @@
         "data": {
           "kind": "Jedálny lístok"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Vyberte školskú jedáleň a žiakov na sledovanie: každá jedáleň obsluhuje svojich škôlkarov a žiakov základnej školy.",
+        "data": {
+          "school_id": "Škola"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {

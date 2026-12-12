@@ -24,6 +24,13 @@
         "data": {
           "kind": "Meniu"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Alegeți cantina școlară și elevii de urmărit: fiecare cantină servește preșcolarii și elevii de la primar.",
+        "data": {
+          "school_id": "Școală"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {

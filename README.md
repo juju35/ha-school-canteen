@@ -22,6 +22,7 @@ Supported cities (France), from their open data portals:
 |------|-----------------|--------|
 | Rennes | one public kindergarten or elementary school | [Rennes Métropole open data](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/) |
 | Toulouse | the kindergarten or the elementary menu, the same for every school of the city | [Toulouse Métropole open data](https://data.toulouse-metropole.fr/explore/dataset/menus/) |
+| La Rochelle | one school kitchen, for its kindergarten or its elementary pupils | [La Rochelle agglomeration open data](https://opendata.agglo-larochelle.fr/visualisation/information/?id=792b913c-e098-4215-b4d5-d987f8b50e85) |
 
 You pick the city, then the school (or menu) to follow; add the integration once per school.
 
@@ -29,7 +30,7 @@ You pick the city, then the school (or menu) to follow; add the integration once
 
 ## Features
 
-- Choice of the city, then of the school among every public kindergarten and elementary school of Rennes, or of the kindergarten or elementary menu of Toulouse
+- Choice of the city, then of the school among every public kindergarten and elementary school of Rennes, the kindergarten or elementary menu of Toulouse, or a school kitchen of La Rochelle
 - `sensor` **Today's lunch**: the main course as state, every course as attributes
 - `sensor` **Next lunch**: the next day with a lunch (skips weekends, holidays and public holidays), plus the next 10 lunches
 - `calendar` **Canteen menu**: one all-day event per lunch, the main course as title and every course in the description
@@ -206,6 +207,10 @@ Métropole portal, one row per dish, for kindergarten and elementary pupils of t
 dishes for a course (a choice), both are shown, joined by ` / `; meatless main courses get the vegetarian label.
 If the portal can't be reached, its copy on data.gouv.fr is read instead.
 
+**La Rochelle**: the `menus collectifs` file of the La Rochelle agglomeration portal (national format, one row per
+dish, published every week about three weeks ahead). Each school kitchen serves its kindergarten and its elementary
+pupils; the standard menu is shown, and a main course that is also served in the meatless menu is labelled vegetarian.
+
 To report a problem, download the diagnostics from **Settings → Devices & services → School Canteen → ⋮ → Download diagnostics** and attach them to the issue.
 
 To debug:
@@ -266,7 +271,7 @@ Menus themselves are published in French.
 
 [MIT](https://github.com/juju35/ha-school-canteen/blob/main/LICENSE)
 
-Menu data: Rennes Métropole and Toulouse Métropole open data portals. Not affiliated with either city.
+Menu data: open data portals of Rennes Métropole, Toulouse Métropole and the La Rochelle agglomeration. Not affiliated with any of these cities.
 
 ## Support
 

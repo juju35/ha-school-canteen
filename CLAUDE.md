@@ -66,6 +66,8 @@ data portal (Explore API v2.1), datasets `ecoles-rennes` (school → supply sect
 Toulouse (`toulouse.py`): Toulouse Métropole portal dataset `menus` (lower-case fields, one row per dish,
 `ordre_plat` = course, `libelle_population_cible` `.Maternelle`/`.Primaire`, `PSV*` codes = meatless), one
 city-wide menu per population; fallback on its data.gouv.fr copy (tabular API, capitalised columns).
+La Rochelle (`larochelle.py`): one CSV in the national `menus collectifs` format (SCDL), read whole; school kitchens
+are the `… SCOLAIRE` restaurants, `menuRestaurantConvive` maternelle/élémentaire, `menuPlatRegime` `[]` = standard menu.
 Tests use recorded-shape fixtures (`tests/conftest.py`): no network in tests.
 
 ## Translations

@@ -168,3 +168,30 @@ def toulouse_entry() -> MockConfigEntry:
             CONF_KIND: "elementary",
         },
     )
+
+
+LA_ROCHELLE_CSV = (
+    "https://opendata.agglo-larochelle.fr/sites/default/files/dataset/792/b913c-e098-4215-b4d5-d987f8b50e85/"
+    "menus_collectifs.csv"
+)
+
+
+def la_rochelle_csv() -> str:
+    """Rows of 17-18 December 2026 of three school kitchens and a leisure centre, as published."""
+    return (Path(__file__).parent / "fixtures" / "larochelle_menus.csv").read_text(encoding="utf-8")
+
+
+@pytest.fixture
+def la_rochelle_entry() -> MockConfigEntry:
+    return MockConfigEntry(
+        domain=DOMAIN,
+        title="Raymond Bouchet – élémentaire",
+        unique_id="la_rochelle_15_elementary",
+        data={
+            "city": "la_rochelle",
+            CONF_SCHOOL_ID: 15,
+            CONF_SCHOOL_NAME: "Raymond Bouchet – élémentaire",
+            CONF_SECTOR: 0,
+            CONF_KIND: "elementary",
+        },
+    )

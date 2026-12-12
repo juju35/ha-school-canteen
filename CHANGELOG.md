@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 - 2026-12-12
+
+### Features
+- **La Rochelle**: follow a school kitchen of the city, for its kindergarten or its elementary pupils (La Rochelle agglomeration open data, national `menus collectifs` format). The standard menu is shown; a main course that is also the meatless menu gets the `vegetarian` label, and organic, Label Rouge, AOP and Bleu-Blanc-Cœur dishes get their labels.
+
 ## 1.1.0 - 2026-12-12
 
 ### Features

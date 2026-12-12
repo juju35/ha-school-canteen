@@ -14,6 +14,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import ApiError, Meal, RennesCanteenApi, School
 from .const import (
+    CITY_LA_ROCHELLE,
     CITY_RENNES,
     CITY_TOULOUSE,
     CONF_CITY,
@@ -27,6 +28,7 @@ from .const import (
     SNACK_AUTO,
     UPDATE_INTERVAL,
 )
+from .larochelle import LaRochelleCanteenApi
 from .toulouse import ToulouseCanteenApi
 
 _LOGGER = logging.getLogger(__name__)
@@ -60,6 +62,7 @@ class CanteenCoordinator(DataUpdateCoordinator[CanteenData]):
         self.city = entry.data.get(CONF_CITY, CITY_RENNES)
         self.api = RennesCanteenApi(session)
         self.toulouse = ToulouseCanteenApi(session)
+        self.la_rochelle = LaRochelleCanteenApi(session)
 
     @property
     def stored_school(self) -> School:
@@ -81,6 +84,14 @@ class CanteenCoordinator(DataUpdateCoordinator[CanteenData]):
             school = self.stored_school
             try:
                 meals = await self.toulouse.async_meals(school.kind, since)
+            except ApiError as err:
+                raise UpdateFailed(str(err)) from err
+            return CanteenData(school=school, meals={meal.day: meal for meal in meals})
+        if self.city == CITY_LA_ROCHELLE:
+            # The school kitchen and the kind of pupils followed, as chosen.
+            school = self.stored_school
+            try:
+                meals = await self.la_rochelle.async_meals(school, since)
             except ApiError as err:
                 raise UpdateFailed(str(err)) from err
             return CanteenData(school=school, meals={meal.day: meal for meal in meals})

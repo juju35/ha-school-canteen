@@ -24,6 +24,13 @@
         "data": {
           "kind": "Menu"
         }
+      },
+      "la_rochelle": {
+        "title": "La Rochelle",
+        "description": "Kies de schoolkeuken en de leerlingen om te volgen: elke keuken bedient haar kleuters en basisschoolleerlingen.",
+        "data": {
+          "school_id": "School"
+        }
       }
     },
     "abort": {
@@ -56,7 +63,8 @@
     "city": {
       "options": {
         "rennes": "Rennes",
-        "toulouse": "Toulouse"
+        "toulouse": "Toulouse",
+        "la_rochelle": "La Rochelle"
       }
     },
     "kind": {
