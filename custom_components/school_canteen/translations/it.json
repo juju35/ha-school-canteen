@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Mensa scolastica",
+        "description": "Scegli la città della scuola. I menu provengono dagli open data di ciascuna città.",
+        "data": {
+          "city": "Città"
+        }
+      },
+      "school": {
+        "title": "Mensa scolastica",
         "description": "Scegli la scuola di cui seguire i menu della mensa. I menu provengono dal portale open data di Rennes Métropole.",
         "data": {
           "school_id": "Scuola"
         },
         "data_description": {
           "school_id": "Scuole dell'infanzia e primarie pubbliche di Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse pubblica un menu per tutte le scuole dell'infanzia e uno per tutte le primarie: scegli quale seguire.",
+        "data": {
+          "kind": "Menu"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatico",
+        "kindergarten": "Infanzia",
+        "elementary": "Primaria"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Infanzia",
         "elementary": "Primaria"
       }

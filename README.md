@@ -16,15 +16,20 @@ Home Assistant integration that brings the **school canteen menus** of a school 
 today's lunch, the next lunch and a calendar of every published menu, with the organic, local and
 vegetarian labels of each course, plus a **Lovelace card** that shows today's and tomorrow's lunch side by side.
 
-It starts with the **public kindergartens and elementary schools of Rennes** (France), whose menus
-are published on the [Rennes Métropole open data portal](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/).
-You pick the school to follow; add the integration once per school.
+Supported cities (France), from their open data portals:
+
+| City | What you follow | Source |
+|------|-----------------|--------|
+| Rennes | one public kindergarten or elementary school | [Rennes Métropole open data](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/) |
+| Toulouse | the kindergarten or the elementary menu, the same for every school of the city | [Toulouse Métropole open data](https://data.toulouse-metropole.fr/explore/dataset/menus/) |
+
+You pick the city, then the school (or menu) to follow; add the integration once per school.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-school-canteen&category=integration)
 
 ## Features
 
-- Choice of the school among every public kindergarten and elementary school of Rennes
+- Choice of the city, then of the school among every public kindergarten and elementary school of Rennes, or of the kindergarten or elementary menu of Toulouse
 - `sensor` **Today's lunch**: the main course as state, every course as attributes
 - `sensor` **Next lunch**: the next day with a lunch (skips weekends, holidays and public holidays), plus the next 10 lunches
 - `calendar` **Canteen menu**: one all-day event per lunch, the main course as title and every course in the description
@@ -196,6 +201,11 @@ Two datasets of the Rennes Métropole open data portal (Explore API v2.1, no key
 At each update the integration reads the school's current sector, then the menus of that sector from
 two weeks ago on. A school that disappears from `ecoles-rennes` keeps the sector it was added with.
 
+**Toulouse**: the [`menus`](https://data.toulouse-metropole.fr/explore/dataset/menus/) dataset of the Toulouse
+Métropole portal, one row per dish, for kindergarten and elementary pupils of the whole city. When there are two
+dishes for a course (a choice), both are shown, joined by ` / `; meatless main courses get the vegetarian label.
+If the portal can't be reached, its copy on data.gouv.fr is read instead.
+
 To report a problem, download the diagnostics from **Settings → Devices & services → School Canteen → ⋮ → Download diagnostics** and attach them to the issue.
 
 To debug:
@@ -256,7 +266,7 @@ Menus themselves are published in French.
 
 [MIT](https://github.com/juju35/ha-school-canteen/blob/main/LICENSE)
 
-Menu data: Rennes Métropole open data portal. Not affiliated with the City of Rennes.
+Menu data: Rennes Métropole and Toulouse Métropole open data portals. Not affiliated with either city.
 
 ## Support
 

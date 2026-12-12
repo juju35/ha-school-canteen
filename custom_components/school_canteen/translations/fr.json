@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Cantine scolaire",
+        "description": "Choisissez la ville de l'école. Les menus viennent de l'open data de chaque ville.",
+        "data": {
+          "city": "Ville"
+        }
+      },
+      "school": {
+        "title": "Cantine scolaire",
         "description": "Choisissez l'école dont suivre les menus de cantine. Les menus viennent du portail open data de Rennes Métropole.",
         "data": {
           "school_id": "École"
         },
         "data_description": {
           "school_id": "Écoles maternelles et élémentaires publiques de Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publie un menu pour toutes ses maternelles et un pour toutes ses élémentaires : choisissez celui à suivre.",
+        "data": {
+          "kind": "Menu"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatique",
+        "kindergarten": "Maternelle",
+        "elementary": "Élémentaire"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Maternelle",
         "elementary": "Élémentaire"
       }

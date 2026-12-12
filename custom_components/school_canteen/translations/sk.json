@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Školská jedáleň",
+        "description": "Vyberte mesto školy. Jedálne lístky pochádzajú z otvorených údajov každého mesta.",
+        "data": {
+          "city": "Mesto"
+        }
+      },
+      "school": {
+        "title": "Školská jedáleň",
         "description": "Vyberte školu, ktorej jedálny lístok chcete sledovať. Jedálne lístky pochádzajú z portálu otvorených údajov Rennes Métropole.",
         "data": {
           "school_id": "Škola"
         },
         "data_description": {
           "school_id": "Verejné materské a základné školy v Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse zverejňuje jeden jedálny lístok pre všetky materské školy a jeden pre všetky základné školy: vyberte, ktorý chcete sledovať.",
+        "data": {
+          "kind": "Jedálny lístok"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automaticky",
+        "kindergarten": "Materská škola",
+        "elementary": "Základná škola"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Materská škola",
         "elementary": "Základná škola"
       }

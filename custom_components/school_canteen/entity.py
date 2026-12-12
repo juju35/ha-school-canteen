@@ -8,8 +8,9 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import Meal
-from .const import COURSES, DOMAIN
+from .const import CITY_TOULOUSE, COURSES, DOMAIN
 from .coordinator import CanteenCoordinator
+from .toulouse import PORTAL_URL as TOULOUSE_PORTAL_URL
 
 PORTAL_URL = "https://data.rennesmetropole.fr/explore/dataset/menus-cantines/"
 
@@ -22,15 +23,16 @@ class CanteenEntity(CoordinatorEntity[CanteenCoordinator]):
     def __init__(self, coordinator: CanteenCoordinator, key: str) -> None:
         super().__init__(coordinator)
         entry = coordinator.config_entry
+        toulouse = coordinator.city == CITY_TOULOUSE
         self._attr_translation_key = key
         self._attr_unique_id = f"{entry.unique_id or entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.unique_id or entry.entry_id)},
             name=entry.title,
-            manufacturer="Ville de Rennes",
+            manufacturer="Ville de Toulouse" if toulouse else "Ville de Rennes",
             model="School canteen",
             entry_type=DeviceEntryType.SERVICE,
-            configuration_url=PORTAL_URL,
+            configuration_url=TOULOUSE_PORTAL_URL if toulouse else PORTAL_URL,
         )
 
     def dish(self, meal: Meal, course: str) -> Any:

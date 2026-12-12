@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Comedor escolar",
+        "description": "Elija la ciudad de la escuela. Los menús proceden de los datos abiertos de cada ciudad.",
+        "data": {
+          "city": "Ciudad"
+        }
+      },
+      "school": {
+        "title": "Comedor escolar",
         "description": "Elija la escuela cuyos menús de comedor quiere seguir. Los menús proceden del portal de datos abiertos de Rennes Métropole.",
         "data": {
           "school_id": "Escuela"
         },
         "data_description": {
           "school_id": "Escuelas infantiles y de primaria públicas de Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publica un menú para todas sus escuelas infantiles y otro para todas sus escuelas de primaria: elija cuál seguir.",
+        "data": {
+          "kind": "Menú"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automático",
+        "kindergarten": "Infantil",
+        "elementary": "Primaria"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Infantil",
         "elementary": "Primaria"
       }

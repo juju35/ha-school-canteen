@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Cantina școlară",
+        "description": "Alegeți orașul școlii. Meniurile provin din datele deschise ale fiecărui oraș.",
+        "data": {
+          "city": "Oraș"
+        }
+      },
+      "school": {
+        "title": "Cantina școlară",
         "description": "Alegeți școala ale cărei meniuri de cantină doriți să le urmăriți. Meniurile provin de pe portalul de date deschise Rennes Métropole.",
         "data": {
           "school_id": "Școală"
         },
         "data_description": {
           "school_id": "Grădinițe și școli primare publice din Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publică un meniu pentru toate grădinițele și unul pentru toate școlile primare: alegeți pe care să-l urmăriți.",
+        "data": {
+          "kind": "Meniu"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automat",
+        "kindergarten": "Grădiniță",
+        "elementary": "Primar"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Grădiniță",
         "elementary": "Primar"
       }

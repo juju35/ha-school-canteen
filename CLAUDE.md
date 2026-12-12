@@ -63,6 +63,9 @@ carries the new version, updated together in one commit:
 Standalone integration (no `## Supported integrations` section): it reads the Rennes Métropole open
 data portal (Explore API v2.1), datasets `ecoles-rennes` (school → supply sector) and `menus-cantines`
 (one record per day and sector). `gouter` is the kindergarten snack, `gouter_02` the elementary one.
+Toulouse (`toulouse.py`): Toulouse Métropole portal dataset `menus` (lower-case fields, one row per dish,
+`ordre_plat` = course, `libelle_population_cible` `.Maternelle`/`.Primaire`, `PSV*` codes = meatless), one
+city-wide menu per population; fallback on its data.gouv.fr copy (tabular API, capitalised columns).
 Tests use recorded-shape fixtures (`tests/conftest.py`): no network in tests.
 
 ## Translations
