@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - 2026-12-12
+
+### Features
+- **Toulouse**: the configuration starts with the city; for Toulouse, pick the kindergarten or the elementary menu, which the city publishes for all its schools (Toulouse Métropole open data, `menus` dataset, with the data.gouv.fr copy as a fallback). Meatless main courses get the `vegetarian` label.
+
 ## 1.0.1 - 2026-12-12
 
 ### Fixes

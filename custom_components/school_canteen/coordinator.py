@@ -14,6 +14,9 @@ from homeassistant.util import dt as dt_util
 
 from .api import ApiError, Meal, RennesCanteenApi, School
 from .const import (
+    CITY_RENNES,
+    CITY_TOULOUSE,
+    CONF_CITY,
     CONF_KIND,
     CONF_SCHOOL_ID,
     CONF_SCHOOL_NAME,
@@ -24,6 +27,7 @@ from .const import (
     SNACK_AUTO,
     UPDATE_INTERVAL,
 )
+from .toulouse import ToulouseCanteenApi
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -52,7 +56,10 @@ class CanteenCoordinator(DataUpdateCoordinator[CanteenData]):
 
     def __init__(self, hass: HomeAssistant, entry: CanteenConfigEntry) -> None:
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL)
-        self.api = RennesCanteenApi(async_get_clientsession(hass))
+        session = async_get_clientsession(hass)
+        self.city = entry.data.get(CONF_CITY, CITY_RENNES)
+        self.api = RennesCanteenApi(session)
+        self.toulouse = ToulouseCanteenApi(session)
 
     @property
     def stored_school(self) -> School:
@@ -68,12 +75,20 @@ class CanteenCoordinator(DataUpdateCoordinator[CanteenData]):
         return school.kind if snack == SNACK_AUTO else snack
 
     async def _async_update_data(self) -> CanteenData:
+        since = dt_util.now().date() - timedelta(days=DAYS_PAST)
+        if self.city == CITY_TOULOUSE:
+            # One menu for the whole city: the "school" is the population followed.
+            school = self.stored_school
+            try:
+                meals = await self.toulouse.async_meals(school.kind, since)
+            except ApiError as err:
+                raise UpdateFailed(str(err)) from err
+            return CanteenData(school=school, meals={meal.day: meal for meal in meals})
         try:
             school = await self.api.async_school(self.config_entry.data[CONF_SCHOOL_ID])
             if school is None:
                 _LOGGER.warning("%s is no longer listed by the portal: keeping sector %s", *self._stored())
                 school = self.stored_school
-            since = dt_util.now().date() - timedelta(days=DAYS_PAST)
             meals = await self.api.async_meals(school.sector, since)
         except ApiError as err:
             raise UpdateFailed(str(err)) from err

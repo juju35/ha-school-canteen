@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Skolmatsal",
+        "description": "Välj skolans stad. Matsedlarna kommer från varje stads öppna data.",
+        "data": {
+          "city": "Stad"
+        }
+      },
+      "school": {
+        "title": "Skolmatsal",
         "description": "Välj den skola vars matsedlar du vill följa. Matsedlarna kommer från Rennes Métropoles portal för öppna data.",
         "data": {
           "school_id": "Skola"
         },
         "data_description": {
           "school_id": "Offentliga förskolor och grundskolor i Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publicerar en matsedel för alla förskolor och en för alla grundskolor: välj vilken du vill följa.",
+        "data": {
+          "kind": "Matsedel"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatiskt",
+        "kindergarten": "Förskola",
+        "elementary": "Grundskola"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Förskola",
         "elementary": "Grundskola"
       }

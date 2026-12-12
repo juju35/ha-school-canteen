@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Šolska jedilnica",
+        "description": "Izberite mesto šole. Jedilniki prihajajo iz odprtih podatkov posameznega mesta.",
+        "data": {
+          "city": "Mesto"
+        }
+      },
+      "school": {
+        "title": "Šolska jedilnica",
         "description": "Izberite šolo, katere jedilnik želite spremljati. Jedilniki prihajajo s portala odprtih podatkov Rennes Métropole.",
         "data": {
           "school_id": "Šola"
         },
         "data_description": {
           "school_id": "Javni vrtci in osnovne šole mesta Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse objavlja en jedilnik za vse vrtce in enega za vse osnovne šole: izberite, katerega želite spremljati.",
+        "data": {
+          "kind": "Jedilnik"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Samodejno",
+        "kindergarten": "Vrtec",
+        "elementary": "Osnovna šola"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Vrtec",
         "elementary": "Osnovna šola"
       }

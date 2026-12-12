@@ -12,7 +12,7 @@ COMPONENT = Path(__file__).parent.parent / "custom_components" / "school_canteen
 TRANSLATIONS = COMPONENT / "translations"
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 # Brand and product names stay in Latin letters in the Cyrillic file.
-_BRANDS = re.compile(r"\b(?:Rennes Métropole|Rennes)\b")
+_BRANDS = re.compile(r"\b(?:Rennes Métropole|Rennes|Toulouse)\b")
 
 
 def _flatten(data: dict, prefix: str = "") -> dict[str, str]:

@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Skolekantine",
+        "description": "Vælg skolens by. Menuerne kommer fra hver bys åbne data.",
+        "data": {
+          "city": "By"
+        }
+      },
+      "school": {
+        "title": "Skolekantine",
         "description": "Vælg den skole, hvis kantinemenuer du vil følge. Menuerne kommer fra Rennes Métropoles portal for åbne data.",
         "data": {
           "school_id": "Skole"
         },
         "data_description": {
           "school_id": "Offentlige førskoler og grundskoler i Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse udgiver én menu for alle førskoler og én for alle grundskoler: vælg hvilken du vil følge.",
+        "data": {
+          "kind": "Menu"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatisk",
+        "kindergarten": "Førskole",
+        "elementary": "Grundskole"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Førskole",
         "elementary": "Grundskole"
       }

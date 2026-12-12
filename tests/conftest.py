@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -131,5 +133,38 @@ def entry() -> MockConfigEntry:
             CONF_SCHOOL_NAME: "Ecole maternelle Carle Bahon",
             CONF_SECTOR: 2,
             CONF_KIND: "kindergarten",
+        },
+    )
+
+
+TOULOUSE_PORTAL = "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/menus/records"
+TOULOUSE_TABULAR = "https://tabular-api.data.gouv.fr/api/resources/41885e64-c5b0-4fbe-83a3-d27f39dde1ad/data/"
+
+
+def toulouse_rows() -> list[dict[str, Any]]:
+    """Rows of 14-16 December 2026, as the data.gouv.fr copy names its columns (capitalised)."""
+    return json.loads((Path(__file__).parent / "fixtures" / "toulouse_menus.json").read_text(encoding="utf-8"))
+
+
+def toulouse_portal_rows() -> list[dict[str, Any]]:
+    """The same rows as the city's portal returns them (lower-case columns, UTC midnight dates)."""
+    return [
+        {**{key.lower(): value for key, value in row.items()}, "datemenu": row["DateMenu"][:10] + "T00:00:00+00:00"}
+        for row in toulouse_rows()
+    ]
+
+
+@pytest.fixture
+def toulouse_entry() -> MockConfigEntry:
+    return MockConfigEntry(
+        domain=DOMAIN,
+        title="Toulouse – élémentaires",
+        unique_id="toulouse_elementary",
+        data={
+            "city": "toulouse",
+            CONF_SCHOOL_ID: 0,
+            CONF_SCHOOL_NAME: "Toulouse – élémentaires",
+            CONF_SECTOR: 0,
+            CONF_KIND: "elementary",
         },
     )

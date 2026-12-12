@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Schoolkantine",
+        "description": "Kies de stad van de school. De menu's komen uit de open data van elke stad.",
+        "data": {
+          "city": "Stad"
+        }
+      },
+      "school": {
+        "title": "Schoolkantine",
         "description": "Kies de school waarvan je de kantinemenu's wilt volgen. De menu's komen van het open-dataportaal van Rennes Métropole.",
         "data": {
           "school_id": "School"
         },
         "data_description": {
           "school_id": "Openbare kleuter- en basisscholen van Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publiceert één menu voor alle kleuterscholen en één voor alle basisscholen: kies welk je wilt volgen.",
+        "data": {
+          "kind": "Menu"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatisch",
+        "kindergarten": "Kleuterschool",
+        "elementary": "Basisschool"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Kleuterschool",
         "elementary": "Basisschool"
       }

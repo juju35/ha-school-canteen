@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Skolas ēdnīca",
+        "description": "Izvēlieties skolas pilsētu. Ēdienkartes nāk no katras pilsētas atvērtajiem datiem.",
+        "data": {
+          "city": "Pilsēta"
+        }
+      },
+      "school": {
+        "title": "Skolas ēdnīca",
         "description": "Izvēlieties skolu, kuras ēdnīcas ēdienkartei vēlaties sekot. Ēdienkartes nāk no Rennes Métropole atvērto datu portāla.",
         "data": {
           "school_id": "Skola"
         },
         "data_description": {
           "school_id": "Rennes publiskās pirmsskolas un sākumskolas."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publicē vienu ēdienkarti visām pirmsskolām un vienu visām sākumskolām: izvēlieties, kurai sekot.",
+        "data": {
+          "kind": "Ēdienkarte"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automātiski",
+        "kindergarten": "Pirmsskola",
+        "elementary": "Sākumskola"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Pirmsskola",
         "elementary": "Sākumskola"
       }

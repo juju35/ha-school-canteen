@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "school_canteen"
-VERSION: Final = "1.0.1"
+VERSION: Final = "1.1.0"
 
 # The Lovelace card served by the integration.
 CARD_URL: Final = f"/{DOMAIN}/school-canteen-card.js"
@@ -16,6 +16,11 @@ CARD_FILE: Final = "school-canteen-card.js"
 API_BASE: Final = "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets"
 DATASET_MENUS: Final = "menus-cantines"
 DATASET_SCHOOLS: Final = "ecoles-rennes"
+
+CONF_CITY: Final = "city"
+CITY_RENNES: Final = "rennes"
+CITY_TOULOUSE: Final = "toulouse"
+CITIES: Final = [CITY_RENNES, CITY_TOULOUSE]
 
 CONF_SCHOOL_ID: Final = "school_id"
 CONF_SCHOOL_NAME: Final = "school_name"

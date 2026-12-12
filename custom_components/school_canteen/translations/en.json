@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "School Canteen",
+        "description": "Choose the city of the school. The menus come from the open data of each city.",
+        "data": {
+          "city": "City"
+        }
+      },
+      "school": {
+        "title": "School Canteen",
         "description": "Choose the school whose canteen menus to follow. The menus come from the Rennes Métropole open data portal.",
         "data": {
           "school_id": "School"
         },
         "data_description": {
           "school_id": "Public kindergartens and elementary schools of Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publishes one menu for all its kindergartens and one for all its elementary schools: choose which one to follow.",
+        "data": {
+          "kind": "Menu"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatic",
+        "kindergarten": "Kindergarten",
+        "elementary": "Elementary"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Kindergarten",
         "elementary": "Elementary"
       }

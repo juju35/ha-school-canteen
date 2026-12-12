@@ -7,13 +7,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.school_canteen.const import CONF_SCHOOL_ID, CONF_SNACK, DOMAIN
+from custom_components.school_canteen.const import CONF_CITY, CONF_KIND, CONF_SCHOOL_ID, CONF_SNACK, DOMAIN
 
 from .conftest import SCHOOLS, SCHOOLS_URL, page
 
 
-async def _start(hass: HomeAssistant):
-    return await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+async def _start(hass: HomeAssistant, city: str = "rennes"):
+    """Start the flow and pick the city."""
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    assert result["step_id"] == "user"
+    return await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_CITY: city})
 
 
 async def test_pick_school(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
@@ -30,12 +33,29 @@ async def test_pick_school(hass: HomeAssistant, aioclient_mock: AiohttpClientMoc
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Ecole maternelle Carle Bahon"
     assert result["data"] == {
+        "city": "rennes",
         "school_id": 4752,
         "school_name": "Ecole maternelle Carle Bahon",
         "sector": 2,
         "kind": "kindergarten",
     }
     assert result["result"].unique_id == "rennes_4752"
+
+
+async def test_toulouse(hass: HomeAssistant) -> None:
+    """Toulouse: no school list, the kindergarten or the elementary menu of the whole city."""
+    result = await _start(hass, "toulouse")
+    assert result["step_id"] == "toulouse"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_KIND: "elementary"})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Toulouse – élémentaires"
+    assert result["data"]["city"] == "toulouse"
+    assert result["data"]["kind"] == "elementary"
+    assert result["result"].unique_id == "toulouse_elementary"
+    result = await _start(hass, "toulouse")
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_KIND: "elementary"})
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
 
 
 async def test_followed_schools_hidden(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, entry) -> None:

@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Cantina escolar",
+        "description": "Escolha a cidade da escola. As ementas vêm dos dados abertos de cada cidade.",
+        "data": {
+          "city": "Cidade"
+        }
+      },
+      "school": {
+        "title": "Cantina escolar",
         "description": "Escolha a escola cujas ementas da cantina pretende seguir. As ementas vêm do portal de dados abertos de Rennes Métropole.",
         "data": {
           "school_id": "Escola"
         },
         "data_description": {
           "school_id": "Jardins de infância e escolas primárias públicas de Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publica uma ementa para todos os jardins de infância e outra para todas as escolas primárias: escolha qual seguir.",
+        "data": {
+          "kind": "Ementa"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automático",
+        "kindergarten": "Jardim de infância",
+        "elementary": "Primário"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Jardim de infância",
         "elementary": "Primário"
       }

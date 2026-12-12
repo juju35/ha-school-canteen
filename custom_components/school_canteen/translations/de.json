@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Schulkantine",
+        "description": "Wählen Sie die Stadt der Schule. Die Menüs stammen aus den offenen Daten der jeweiligen Stadt.",
+        "data": {
+          "city": "Stadt"
+        }
+      },
+      "school": {
+        "title": "Schulkantine",
         "description": "Wählen Sie die Schule, deren Kantinenmenüs verfolgt werden sollen. Die Menüs stammen vom Open-Data-Portal von Rennes Métropole.",
         "data": {
           "school_id": "Schule"
         },
         "data_description": {
           "school_id": "Öffentliche Vorschulen und Grundschulen von Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse veröffentlicht ein Menü für alle Vorschulen und eines für alle Grundschulen: Wählen Sie, welches verfolgt werden soll.",
+        "data": {
+          "kind": "Menü"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatisch",
+        "kindergarten": "Vorschule",
+        "elementary": "Grundschule"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Vorschule",
         "elementary": "Grundschule"
       }

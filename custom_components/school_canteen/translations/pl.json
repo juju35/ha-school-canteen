@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Stołówka szkolna",
+        "description": "Wybierz miasto szkoły. Jadłospisy pochodzą z otwartych danych każdego miasta.",
+        "data": {
+          "city": "Miasto"
+        }
+      },
+      "school": {
+        "title": "Stołówka szkolna",
         "description": "Wybierz szkołę, której jadłospisy stołówki chcesz śledzić. Jadłospisy pochodzą z portalu otwartych danych Rennes Métropole.",
         "data": {
           "school_id": "Szkoła"
         },
         "data_description": {
           "school_id": "Publiczne przedszkola i szkoły podstawowe w Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse publikuje jeden jadłospis dla wszystkich przedszkoli i jeden dla wszystkich szkół podstawowych: wybierz, który śledzić.",
+        "data": {
+          "kind": "Jadłospis"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatycznie",
+        "kindergarten": "Przedszkole",
+        "elementary": "Szkoła podstawowa"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Przedszkole",
         "elementary": "Szkoła podstawowa"
       }

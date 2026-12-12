@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Училищен стол",
+        "description": "Изберете града на училището. Менютата идват от отворените данни на всеки град.",
+        "data": {
+          "city": "Град"
+        }
+      },
+      "school": {
+        "title": "Училищен стол",
         "description": "Изберете училището, чието меню в стола искате да следите. Менютата идват от портала за отворени данни на Rennes Métropole.",
         "data": {
           "school_id": "Училище"
         },
         "data_description": {
           "school_id": "Публични детски градини и начални училища в Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse публикува едно меню за всички детски градини и едно за всички начални училища: изберете кое да следите.",
+        "data": {
+          "kind": "Меню"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Автоматично",
+        "kindergarten": "Детска градина",
+        "elementary": "Начално училище"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Детска градина",
         "elementary": "Начално училище"
       }

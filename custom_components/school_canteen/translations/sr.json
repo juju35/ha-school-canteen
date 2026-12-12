@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Школска менза",
+        "description": "Изаберите град школе. Јеловници долазе из отворених података сваког града.",
+        "data": {
+          "city": "Град"
+        }
+      },
+      "school": {
+        "title": "Школска менза",
         "description": "Изаберите школу чије јеловнике мензе желите да пратите. Јеловници долазе са портала отворених података Rennes Métropole.",
         "data": {
           "school_id": "Школа"
         },
         "data_description": {
           "school_id": "Јавни вртићи и основне школе у граду Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse објављује један јеловник за све вртиће и један за све основне школе: изаберите који ћете пратити.",
+        "data": {
+          "kind": "Јеловник"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Аутоматски",
+        "kindergarten": "Вртић",
+        "elementary": "Основна школа"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Вртић",
         "elementary": "Основна школа"
       }

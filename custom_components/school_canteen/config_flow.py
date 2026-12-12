@@ -17,15 +17,23 @@ from homeassistant.helpers.selector import (
 
 from .api import ApiError, RennesCanteenApi, School
 from .const import (
+    CITIES,
+    CITY_RENNES,
+    CITY_TOULOUSE,
+    CONF_CITY,
     CONF_KIND,
     CONF_SCHOOL_ID,
     CONF_SCHOOL_NAME,
     CONF_SECTOR,
     CONF_SNACK,
     DOMAIN,
+    KIND_ELEMENTARY,
+    KIND_KINDERGARTEN,
     SNACK_AUTO,
     SNACK_CHOICES,
 )
+
+TOULOUSE_TITLES = {KIND_KINDERGARTEN: "Toulouse – maternelles", KIND_ELEMENTARY: "Toulouse – élémentaires"}
 
 
 def unique_id(school_id: int) -> str:
@@ -33,7 +41,7 @@ def unique_id(school_id: int) -> str:
 
 
 class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
-    """One entry per followed school."""
+    """One entry per followed school (Rennes) or city-wide menu (Toulouse)."""
 
     VERSION = 1
 
@@ -41,6 +49,52 @@ class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
         self._schools: dict[str, School] = {}
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """The city of the school."""
+        if user_input is not None:
+            if user_input[CONF_CITY] == CITY_TOULOUSE:
+                return await self.async_step_toulouse()
+            return await self.async_step_school()
+        return self.async_show_form(
+            step_id="user",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_CITY, default=CITY_RENNES): SelectSelector(
+                        SelectSelectorConfig(options=CITIES, translation_key=CONF_CITY)
+                    )
+                }
+            ),
+        )
+
+    async def async_step_toulouse(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Toulouse publishes one menu for every kindergarten and one for every elementary school."""
+        if user_input is not None:
+            kind = user_input[CONF_KIND]
+            await self.async_set_unique_id(f"{CITY_TOULOUSE}_{kind}")
+            self._abort_if_unique_id_configured()
+            title = TOULOUSE_TITLES[kind]
+            return self.async_create_entry(
+                title=title,
+                data={
+                    CONF_CITY: CITY_TOULOUSE,
+                    CONF_SCHOOL_ID: 0,
+                    CONF_SCHOOL_NAME: title,
+                    CONF_SECTOR: 0,
+                    CONF_KIND: kind,
+                },
+            )
+        return self.async_show_form(
+            step_id="toulouse",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_KIND, default=KIND_ELEMENTARY): SelectSelector(
+                        SelectSelectorConfig(options=[KIND_KINDERGARTEN, KIND_ELEMENTARY], translation_key=CONF_KIND)
+                    )
+                }
+            ),
+        )
+
+    async def async_step_school(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """A school of Rennes."""
         if not self._schools:
             try:
                 schools = await RennesCanteenApi(async_get_clientsession(self.hass)).async_schools()
@@ -57,6 +111,7 @@ class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_create_entry(
                 title=school.name,
                 data={
+                    CONF_CITY: CITY_RENNES,
                     CONF_SCHOOL_ID: school.id,
                     CONF_SCHOOL_NAME: school.name,
                     CONF_SECTOR: school.sector,
@@ -73,7 +128,7 @@ class SchoolCanteenConfigFlow(ConfigFlow, domain=DOMAIN):
         if not options:
             return self.async_abort(reason="already_configured")
         return self.async_show_form(
-            step_id="user",
+            step_id="school",
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_SCHOOL_ID): SelectSelector(

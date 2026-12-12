@@ -1,0 +1,740 @@
+[
+ {
+  "Code_Plat": "PEQ006.ENF",
+  "Libelle_Plat": "ROULE AU FROMAGE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PEV034.MAT",
+  "Libelle_Plat": "POTAGE POIREAU POMME DE TERRE/emmenthal râpé",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PEP010.ENF",
+  "Libelle_Plat": "RILLETTES DE LA MER",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PES028.ADU",
+  "Libelle_Plat": "SALADE VERTE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PEV034.ADU",
+  "Libelle_Plat": "POTAGE POIREAU POMME DE TERRE/emmenthal râpé",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PEP010.ADU",
+  "Libelle_Plat": "RILLETTES DE LA MER",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PES019.ADU",
+  "Libelle_Plat": "PAMPLEMOUSSE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PEV047.ADU",
+  "Libelle_Plat": "POTAGE DE  LEGUMES VERTS CROUTON",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PSV007.MAT",
+  "Libelle_Plat": "PEPITES VEGETALES",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PSV081.ENF",
+  "Libelle_Plat": "POIS CHICHE AUX LEGUMES",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PVV084.ADU",
+  "Libelle_Plat": "FILET DE POULET PANE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PLC113.ENF",
+  "Libelle_Plat": "FRITES   AU FOUR",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PSV037.ENF",
+  "Libelle_Plat": "SEMOULE AU BEURRE MENU VEGGI",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PBD087",
+  "Libelle_Plat": "YAOURT BANANE MIXE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PBF117",
+  "Libelle_Plat": "SAINT MORET",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PFF024",
+  "Libelle_Plat": "FRUIT",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PFF006",
+  "Libelle_Plat": "FRUIT FRAIS",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PIN007",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PIN007",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PIN007",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PIN006",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PGG043",
+  "Libelle_Plat": "GAILLARDISE FRAISE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "GOUTER ENFANT",
+  "Ordre_Plat": 7,
+  "Libelle_Ordre_Plat": "07-GOUTERS",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PBF116",
+  "Libelle_Plat": "GRUYERE PORTION",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 7,
+  "Libelle_Ordre_Plat": "07-GOUTERS",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PFF006",
+  "Libelle_Plat": "FRUIT FRAIS",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 7,
+  "Libelle_Ordre_Plat": "07-GOUTERS",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PEC001.ENF",
+  "Libelle_Plat": "PATE GASCON",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PES019.ENF",
+  "Libelle_Plat": "PAMPLEMOUSSE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PSV081.MAT",
+  "Libelle_Plat": "POIS CHICHE AUX LEGUMES",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PVV143.MAT",
+  "Libelle_Plat": "AIGUILLETTE DE POULET CITRON",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PVV035.ENF",
+  "Libelle_Plat": "PANE MOELLEUX NATURE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PVV084.ENF",
+  "Libelle_Plat": "FILET DE POULET PANE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PVA028.ADU",
+  "Libelle_Plat": "BLANQUETTE DE MOUTON",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PFF024",
+  "Libelle_Plat": "FRUIT",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PFB014",
+  "Libelle_Plat": "PUREE FRUIT SANS SUCRES AJOUTES POMME/ANANAS",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PFF024",
+  "Libelle_Plat": "FRUIT",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PFF024",
+  "Libelle_Plat": "FRUIT",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PIN006",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PIN006",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PIN007",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PIN006",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PSV097.ENF",
+  "Libelle_Plat": "PEPITES LINGOT SAUCE BOLO",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PVA028.ENF",
+  "Libelle_Plat": "BLANQUETTE DE MOUTON",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PSV007.ADU",
+  "Libelle_Plat": "PEPITES VEGETALES",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PSV081.ADU",
+  "Libelle_Plat": "POIS CHICHE AUX LEGUMES",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PSV097.ADU",
+  "Libelle_Plat": "PEPITES LINGOT SAUCE BOLO",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PLB005.ENF",
+  "Libelle_Plat": "HARICOTS VERTS",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PLS012.MAT",
+  "Libelle_Plat": "SEMOULE AU BEURRE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PLB005.ADU",
+  "Libelle_Plat": "HARICOTS VERTS",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PLB015.ADU",
+  "Libelle_Plat": "PETITS POIS FRANCAISE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PLC113.ADU",
+  "Libelle_Plat": "FRITES   AU FOUR",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PSV037.ADU",
+  "Libelle_Plat": "SEMOULE AU BEURRE MENU VEGGI",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PBD081",
+  "Libelle_Plat": "YAOURT BULGARE BRASSE VANILLE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PBF116",
+  "Libelle_Plat": "GRUYERE PORTION",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PFF024",
+  "Libelle_Plat": "FRUIT",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PFB023",
+  "Libelle_Plat": "COMPOTE POMME BERLINGO",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "GOUTER ENFANT",
+  "Ordre_Plat": 7,
+  "Libelle_Ordre_Plat": "07-GOUTERS",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PBD081",
+  "Libelle_Plat": "YAOURT BULGARE BRASSE VANILLE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 7,
+  "Libelle_Ordre_Plat": "07-GOUTERS",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PEV047.ENF",
+  "Libelle_Plat": "POTAGE DE  LEGUMES VERTS CROUTON",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PEQ006.ADU",
+  "Libelle_Plat": "ROULE AU FROMAGE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PVO010.ENF",
+  "Libelle_Plat": "OMELETTE NATURE PLEIN AIR",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PVO010.ADU",
+  "Libelle_Plat": "OMELETTE NATURE PLEIN AIR",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PSV081.ADU",
+  "Libelle_Plat": "POIS CHICHE AUX LEGUMES",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PVV035.ADU",
+  "Libelle_Plat": "PANE MOELLEUX NATURE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PLB015.ENF",
+  "Libelle_Plat": "PETITS POIS FRANCAISE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PLC013.ADU",
+  "Libelle_Plat": "EPINARDS BECHAMEL",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PLS012.ADU",
+  "Libelle_Plat": "SEMOULE AU BEURRE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PBD087",
+  "Libelle_Plat": "YAOURT BANANE MIXE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PBF116",
+  "Libelle_Plat": "GRUYERE PORTION",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PBF117",
+  "Libelle_Plat": "SAINT MORET",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PBD081",
+  "Libelle_Plat": "YAOURT BULGARE BRASSE VANILLE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 4,
+  "Libelle_Ordre_Plat": "04-DESSERTS LACTES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PFF006",
+  "Libelle_Plat": "FRUIT FRAIS",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PFF024",
+  "Libelle_Plat": "FRUIT",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PFB014",
+  "Libelle_Plat": "PUREE FRUIT SANS SUCRES AJOUTES POMME/ANANAS",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 5,
+  "Libelle_Ordre_Plat": "05-DESSERTS",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PIN007",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PES028.MAT",
+  "Libelle_Plat": "SALADE VERTE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PEC001.ADU",
+  "Libelle_Plat": "PATE GASCON",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 1,
+  "Libelle_Ordre_Plat": "01-ENTREES",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PVA027.MAT",
+  "Libelle_Plat": "TAJINE DE MOUTON  MIEL EPICES PRUNEAUX",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PVA027.ADU",
+  "Libelle_Plat": "TAJINE DE MOUTON  MIEL EPICES PRUNEAUX",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PVV143.ADU",
+  "Libelle_Plat": "AIGUILLETTE DE POULET CITRON",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 2,
+  "Libelle_Ordre_Plat": "02-VIANDES",
+  "Libelle_Population_Cible": "Adultes maternelle"
+ },
+ {
+  "Code_Plat": "PLC013.ENF",
+  "Libelle_Plat": "EPINARDS BECHAMEL",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 3,
+  "Libelle_Ordre_Plat": "03-LEGUMES",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PIN007",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": ".Maternelle"
+ },
+ {
+  "Code_Plat": "PIN006",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-15T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": ".Primaire"
+ },
+ {
+  "Code_Plat": "PIN006",
+  "Libelle_Plat": "BAGUETTE",
+  "DateMenu": "2026-12-14T01:00:00+01:00",
+  "Libelle_Repas": "REPAS MIDI",
+  "Ordre_Plat": 6,
+  "Libelle_Ordre_Plat": "06-PAIN",
+  "Libelle_Population_Cible": "Adultes primaire"
+ },
+ {
+  "Code_Plat": "PFF006",
+  "Libelle_Plat": "FRUIT FRAIS",
+  "DateMenu": "2026-12-16T01:00:00+01:00",
+  "Libelle_Repas": "GOUTER ENFANT",
+  "Ordre_Plat": 7,
+  "Libelle_Ordre_Plat": "07-GOUTERS",
+  "Libelle_Population_Cible": ".Maternelle"
+ }
+]

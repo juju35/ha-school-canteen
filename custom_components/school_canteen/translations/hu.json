@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Iskolai menza",
+        "description": "Válassza ki az iskola városát. Az étlapok az egyes városok nyílt adataiból származnak.",
+        "data": {
+          "city": "Város"
+        }
+      },
+      "school": {
+        "title": "Iskolai menza",
         "description": "Válassza ki az iskolát, amelynek menzai étlapját követni szeretné. Az étlapok a Rennes Métropole nyílt adatportáljáról származnak.",
         "data": {
           "school_id": "Iskola"
         },
         "data_description": {
           "school_id": "Rennes állami óvodái és általános iskolái."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse egy étlapot tesz közzé az összes óvodának és egyet az összes általános iskolának: válassza ki, melyiket követi.",
+        "data": {
+          "kind": "Étlap"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automatikus",
+        "kindergarten": "Óvoda",
+        "elementary": "Általános iskola"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Óvoda",
         "elementary": "Általános iskola"
       }

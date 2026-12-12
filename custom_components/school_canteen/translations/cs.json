@@ -3,12 +3,26 @@
     "step": {
       "user": {
         "title": "Školní jídelna",
+        "description": "Vyberte město školy. Jídelníčky pocházejí z otevřených dat každého města.",
+        "data": {
+          "city": "Město"
+        }
+      },
+      "school": {
+        "title": "Školní jídelna",
         "description": "Vyberte školu, jejíž jídelníček chcete sledovat. Jídelníčky pocházejí z portálu otevřených dat Rennes Métropole.",
         "data": {
           "school_id": "Škola"
         },
         "data_description": {
           "school_id": "Veřejné mateřské a základní školy v Rennes."
+        }
+      },
+      "toulouse": {
+        "title": "Toulouse",
+        "description": "Toulouse zveřejňuje jeden jídelníček pro všechny mateřské školy a jeden pro všechny základní školy: vyberte, který chcete sledovat.",
+        "data": {
+          "kind": "Jídelníček"
         }
       }
     },
@@ -35,6 +49,18 @@
     "snack": {
       "options": {
         "auto": "Automaticky",
+        "kindergarten": "Mateřská škola",
+        "elementary": "Základní škola"
+      }
+    },
+    "city": {
+      "options": {
+        "rennes": "Rennes",
+        "toulouse": "Toulouse"
+      }
+    },
+    "kind": {
+      "options": {
         "kindergarten": "Mateřská škola",
         "elementary": "Základní škola"
       }
