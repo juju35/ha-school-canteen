@@ -33,6 +33,8 @@ jobs:
         run: |
           VERSION="$(jq -r .version custom_components/school_canteen/manifest.json)"
           grep -q "^VERSION: Final = \"$VERSION\"$" custom_components/school_canteen/const.py || { echo "::error file=custom_components/school_canteen/const.py::VERSION is not $VERSION in const.py"; exit 1; }
+          CARD=custom_components/school_canteen/frontend/school-canteen-card.js
+          grep -q "SCHOOL_CANTEEN_CARD_VERSION = '$VERSION'" "$CARD" || { echo "::error file=$CARD::version $VERSION not found in $CARD"; exit 1; }
           grep -q "^## $VERSION " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## $VERSION' entry in CHANGELOG.md"; exit 1; }
           echo "Version $VERSION everywhere"
 
@@ -87,3 +89,18 @@ jobs:
 
       - name: Run tests
         run: pytest
+
+  card-tests:
+    name: Card tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Run card tests
+        run: node --test test/*.test.mjs
