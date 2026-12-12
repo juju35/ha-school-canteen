@@ -1,0 +1,15 @@
+{
+  "domain": "school_canteen",
+  "name": "School Canteen",
+  "categories": ["productivity_information"],
+  "codeowners": [
+    "@juju35"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/juju35/ha-school-canteen",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-school-canteen/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,11 @@
+{
+  "entity": {
+    "sensor": {
+      "today": { "default": "mdi:silverware-fork-knife" },
+      "next": { "default": "mdi:food-outline" }
+    },
+    "calendar": {
+      "menu": { "default": "mdi:calendar-text-outline" }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cantina școlară",
+        "description": "Alegeți școala ale cărei meniuri de cantină doriți să le urmăriți. Meniurile provin de pe portalul de date deschise Rennes Métropole.",
+        "data": {
+          "school_id": "Școală"
+        },
+        "data_description": {
+          "school_id": "Grădinițe și școli primare publice din Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Această școală este deja urmărită.",
+      "cannot_connect": "Portalul de date deschise Rennes Métropole nu poate fi accesat. Încercați mai târziu.",
+      "no_schools": "Portalul de date deschise nu listează nicio școală."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gustare",
+        "data": {
+          "snack": "Gustare afișată"
+        },
+        "data_description": {
+          "snack": "Copiii de la grădiniță și elevii din ciclul primar primesc gustări diferite. Automat urmează tipul școlii."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automat",
+        "kindergarten": "Grădiniță",
+        "elementary": "Primar"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Prânzul de azi",
+        "state_attributes": {
+          "date": {
+            "name": "Dată"
+          },
+          "starter": {
+            "name": "Antreu"
+          },
+          "main": {
+            "name": "Fel principal"
+          },
+          "side": {
+            "name": "Garnitură"
+          },
+          "dairy": {
+            "name": "Lactate"
+          },
+          "dessert": {
+            "name": "Desert"
+          },
+          "snack": {
+            "name": "Gustare"
+          }
+        }
+      },
+      "next": {
+        "name": "Următorul prânz",
+        "state_attributes": {
+          "date": {
+            "name": "Dată"
+          },
+          "starter": {
+            "name": "Antreu"
+          },
+          "main": {
+            "name": "Fel principal"
+          },
+          "side": {
+            "name": "Garnitură"
+          },
+          "dairy": {
+            "name": "Lactate"
+          },
+          "dessert": {
+            "name": "Desert"
+          },
+          "snack": {
+            "name": "Gustare"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Meniul cantinei"
+      }
+    }
+  }
+}

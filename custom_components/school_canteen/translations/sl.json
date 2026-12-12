@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Šolska jedilnica",
+        "description": "Izberite šolo, katere jedilnik želite spremljati. Jedilniki prihajajo s portala odprtih podatkov Rennes Métropole.",
+        "data": {
+          "school_id": "Šola"
+        },
+        "data_description": {
+          "school_id": "Javni vrtci in osnovne šole mesta Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "To šolo že spremljate.",
+      "cannot_connect": "Portal odprtih podatkov Rennes Métropole ni dosegljiv. Poskusite znova pozneje.",
+      "no_schools": "Portal odprtih podatkov ne navaja nobene šole."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Popoldanska malica",
+        "data": {
+          "snack": "Prikazana malica"
+        },
+        "data_description": {
+          "snack": "Otroci v vrtcu in učenci osnovne šole dobijo različno popoldansko malico. Samodejno sledi vrsti šole."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Samodejno",
+        "kindergarten": "Vrtec",
+        "elementary": "Osnovna šola"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Današnje kosilo",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Predjed"
+          },
+          "main": {
+            "name": "Glavna jed"
+          },
+          "side": {
+            "name": "Priloga"
+          },
+          "dairy": {
+            "name": "Mlečni izdelek"
+          },
+          "dessert": {
+            "name": "Sladica"
+          },
+          "snack": {
+            "name": "Malica"
+          }
+        }
+      },
+      "next": {
+        "name": "Naslednje kosilo",
+        "state_attributes": {
+          "date": {
+            "name": "Datum"
+          },
+          "starter": {
+            "name": "Predjed"
+          },
+          "main": {
+            "name": "Glavna jed"
+          },
+          "side": {
+            "name": "Priloga"
+          },
+          "dairy": {
+            "name": "Mlečni izdelek"
+          },
+          "dessert": {
+            "name": "Sladica"
+          },
+          "snack": {
+            "name": "Malica"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Jedilnik"
+      }
+    }
+  }
+}

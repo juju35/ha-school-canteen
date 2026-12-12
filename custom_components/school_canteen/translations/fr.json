@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cantine scolaire",
+        "description": "Choisissez l'école dont suivre les menus de cantine. Les menus viennent du portail open data de Rennes Métropole.",
+        "data": {
+          "school_id": "École"
+        },
+        "data_description": {
+          "school_id": "Écoles maternelles et élémentaires publiques de Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Cette école est déjà suivie.",
+      "cannot_connect": "Le portail open data de Rennes Métropole est injoignable. Réessayez plus tard.",
+      "no_schools": "Le portail open data ne liste aucune école."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Goûter",
+        "data": {
+          "snack": "Goûter affiché"
+        },
+        "data_description": {
+          "snack": "Les maternelles et les élémentaires n'ont pas le même goûter. Automatique suit le type de l'école."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatique",
+        "kindergarten": "Maternelle",
+        "elementary": "Élémentaire"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Déjeuner du jour",
+        "state_attributes": {
+          "date": {
+            "name": "Date"
+          },
+          "starter": {
+            "name": "Entrée"
+          },
+          "main": {
+            "name": "Plat"
+          },
+          "side": {
+            "name": "Accompagnement"
+          },
+          "dairy": {
+            "name": "Laitage"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Goûter"
+          }
+        }
+      },
+      "next": {
+        "name": "Prochain déjeuner",
+        "state_attributes": {
+          "date": {
+            "name": "Date"
+          },
+          "starter": {
+            "name": "Entrée"
+          },
+          "main": {
+            "name": "Plat"
+          },
+          "side": {
+            "name": "Accompagnement"
+          },
+          "dairy": {
+            "name": "Laitage"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Goûter"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Menu de la cantine"
+      }
+    }
+  }
+}

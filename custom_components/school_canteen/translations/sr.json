@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Школска менза",
+        "description": "Изаберите школу чије јеловнике мензе желите да пратите. Јеловници долазе са портала отворених података Rennes Métropole.",
+        "data": {
+          "school_id": "Школа"
+        },
+        "data_description": {
+          "school_id": "Јавни вртићи и основне школе у граду Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ова школа се већ прати.",
+      "cannot_connect": "Портал отворених података Rennes Métropole није доступан. Покушајте поново касније.",
+      "no_schools": "Портал отворених података не наводи ниједну школу."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ужина",
+        "data": {
+          "snack": "Приказана ужина"
+        },
+        "data_description": {
+          "snack": "Деца у вртићу и ученици основне школе добијају различиту ужину. Аутоматски прати врсту школе."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Аутоматски",
+        "kindergarten": "Вртић",
+        "elementary": "Основна школа"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Данашњи ручак",
+        "state_attributes": {
+          "date": {
+            "name": "Датум"
+          },
+          "starter": {
+            "name": "Предјело"
+          },
+          "main": {
+            "name": "Главно јело"
+          },
+          "side": {
+            "name": "Прилог"
+          },
+          "dairy": {
+            "name": "Млечни производ"
+          },
+          "dessert": {
+            "name": "Десерт"
+          },
+          "snack": {
+            "name": "Ужина"
+          }
+        }
+      },
+      "next": {
+        "name": "Следећи ручак",
+        "state_attributes": {
+          "date": {
+            "name": "Датум"
+          },
+          "starter": {
+            "name": "Предјело"
+          },
+          "main": {
+            "name": "Главно јело"
+          },
+          "side": {
+            "name": "Прилог"
+          },
+          "dairy": {
+            "name": "Млечни производ"
+          },
+          "dessert": {
+            "name": "Десерт"
+          },
+          "snack": {
+            "name": "Ужина"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Јеловник мензе"
+      }
+    }
+  }
+}

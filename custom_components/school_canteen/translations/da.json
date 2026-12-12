@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skolekantine",
+        "description": "Vælg den skole, hvis kantinemenuer du vil følge. Menuerne kommer fra Rennes Métropoles portal for åbne data.",
+        "data": {
+          "school_id": "Skole"
+        },
+        "data_description": {
+          "school_id": "Offentlige førskoler og grundskoler i Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Denne skole følges allerede.",
+      "cannot_connect": "Rennes Métropoles portal for åbne data kan ikke nås. Prøv igen senere.",
+      "no_schools": "Portalen for åbne data viser ingen skoler."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Eftermiddagssnack",
+        "data": {
+          "snack": "Vist snack"
+        },
+        "data_description": {
+          "snack": "Børn i førskole og grundskole får forskellige eftermiddagssnacks. Automatisk følger skoletypen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automatisk",
+        "kindergarten": "Førskole",
+        "elementary": "Grundskole"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Dagens frokost",
+        "state_attributes": {
+          "date": {
+            "name": "Dato"
+          },
+          "starter": {
+            "name": "Forret"
+          },
+          "main": {
+            "name": "Hovedret"
+          },
+          "side": {
+            "name": "Tilbehør"
+          },
+          "dairy": {
+            "name": "Mejeriprodukt"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      },
+      "next": {
+        "name": "Næste frokost",
+        "state_attributes": {
+          "date": {
+            "name": "Dato"
+          },
+          "starter": {
+            "name": "Forret"
+          },
+          "main": {
+            "name": "Hovedret"
+          },
+          "side": {
+            "name": "Tilbehør"
+          },
+          "dairy": {
+            "name": "Mejeriprodukt"
+          },
+          "dessert": {
+            "name": "Dessert"
+          },
+          "snack": {
+            "name": "Snack"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Kantinemenu"
+      }
+    }
+  }
+}

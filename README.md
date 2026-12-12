@@ -1,0 +1,190 @@
+# ha-school-canteen
+
+<!-- ha-marketplace:exclude-start -->
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![HACS Validation](https://github.com/juju35/ha-school-canteen/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-school-canteen/actions/workflows/hacs.yml)
+[![Validate](https://github.com/juju35/ha-school-canteen/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-school-canteen/actions/workflows/validate.yml)
+[![Lint](https://github.com/juju35/ha-school-canteen/actions/workflows/lint.yml/badge.svg)](https://github.com/juju35/ha-school-canteen/actions/workflows/lint.yml)
+[![Release](https://img.shields.io/github/v/release/juju35/ha-school-canteen)](https://github.com/juju35/ha-school-canteen/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-school-canteen/blob/main/LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
+
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/custom_components/school_canteen/brand/icon.png" alt="School Canteen" width="120"></p>
+
+Home Assistant integration that brings the **school canteen menus** of a school into Home Assistant:
+today's lunch, the next lunch and a calendar of every published menu, with the organic, local and
+vegetarian labels of each course.
+
+It starts with the **public kindergartens and elementary schools of Rennes** (France), whose menus
+are published on the [Rennes Métropole open data portal](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/).
+You pick the school to follow; add the integration once per school.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-school-canteen&category=integration)
+
+## Features
+
+- Choice of the school among every public kindergarten and elementary school of Rennes
+- `sensor` **Today's lunch**: the main course as state, every course as attributes
+- `sensor` **Next lunch**: the next day with a lunch (skips weekends, holidays and public holidays), plus the next 10 lunches
+- `calendar` **Canteen menu**: one all-day event per lunch, the main course as title and every course in the description
+- Labels of each course (organic, local, French meat, sustainable, vegetarian, EU-funded…)
+- Afternoon snack of kindergarten or elementary pupils, picked from the school type or forced in the options
+- The school's supply sector is read again at each update, so a sector change at the start of a school year is followed
+- Diagnostics (public data only, nothing to redact)
+- English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, Portuguese (European and Brazilian), Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
+
+## Prerequisites
+
+- Home Assistant 2025.8 or later
+- Internet access to `data.rennesmetropole.fr`
+
+<!-- ha-marketplace:exclude-start -->
+## Installation
+
+### Via the Marketplace (recommended)
+
+Click the button below to add the repository directly:
+
+[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-school-canteen&category=integration)
+
+Then click **Install** and restart Home Assistant.
+
+Or manually:
+
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
+2. Add `https://github.com/juju35/ha-school-canteen` — Type: **Integration**
+3. Open **School Canteen** and click **Install**
+4. Restart Home Assistant
+
+### Manual
+
+Copy `custom_components/school_canteen/` to `/config/custom_components/school_canteen/`, then restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
+
+## Configuration
+
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=school_canteen)
+
+**Settings → Devices & services → Add integration → School Canteen**, then pick the school in the list.
+Schools already followed are left out of the list. Add the integration again to follow another school.
+
+### Options
+
+| Option | Values | Default |
+|---|---|---|
+| Afternoon snack | `auto`, `kindergarten`, `elementary` | `auto`: the snack of the school type (kindergarten for a kindergarten, elementary otherwise) |
+
+Kindergarten and elementary pupils get different afternoon snacks; a primary school serves both, so
+pick the one of your child. Both stay available in the `snack_kindergarten` and `snack_elementary` attributes.
+
+## Entities
+
+One device per followed school, with three entities.
+
+### Sensors: Today's lunch, Next lunch
+
+| | |
+|---|---|
+| `state` | the main course (`unknown` on a day without lunch) |
+| `date` | day of the lunch |
+| `starter`, `main`, `side`, `dairy`, `dessert`, `snack` | each course (`snack`: the one picked in the options) |
+| `snack_kindergarten`, `snack_elementary` | both afternoon snacks |
+| `labels` | labels of the lunch: `organic`, `local`, `french_meat`, `sustainable`, `vegetarian`, `seasonal`, `eu_dairy`, `eu_fruit_vegetable` (unknown codes in lower case) |
+| `course_labels` | labels per course (not recorded in the history) |
+| `vegetarian` | `true` when the main course is vegetarian |
+| `served` | `false` on a day without lunch |
+| `closed_reason` | the reason given for a day without lunch (`Férié`, `Vacances`…) |
+| `day_comment`, `week_comment` | comments published with the menu |
+| `upcoming` | *Next lunch only*: the next 10 lunches with the same fields (not recorded in the history) |
+
+Today's lunch and the next lunch move at midnight; the menus are downloaded every 6 hours.
+
+### Calendar: Canteen menu
+
+Every published lunch from two weeks ago on, as an all-day event: the main course as title, every
+course in the description. Use it in any calendar card, or in a template:
+
+```yaml
+type: markdown
+content: >-
+  {% set lunch = states.sensor.ecole_maternelle_carle_bahon_next_lunch %}
+  **{{ lunch.attributes.date | as_datetime | as_timestamp | timestamp_custom('%A %d/%m') }}**:
+  {{ lunch.attributes.starter }}, {{ lunch.state }}, {{ lunch.attributes.dessert }}
+```
+
+## How it works
+
+Two datasets of the Rennes Métropole open data portal (Explore API v2.1, no key needed):
+
+- [`ecoles-rennes`](https://data.rennesmetropole.fr/explore/dataset/ecoles-rennes/): every public school and its **supply sector**;
+- [`menus-cantines`](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/): one record per **day and sector**, with every course and its label codes.
+
+At each update the integration reads the school's current sector, then the menus of that sector from
+two weeks ago on. A school that disappears from `ecoles-rennes` keeps the sector it was added with.
+
+To report a problem, download the diagnostics from **Settings → Devices & services → School Canteen → ⋮ → Download diagnostics** and attach them to the issue.
+
+To debug:
+
+```yaml
+logger:
+  logs:
+    custom_components.school_canteen: debug
+```
+
+## Development
+
+```bash
+pip install -r requirements_test.txt && pytest
+```
+
+### Releasing
+
+1. Bump the version in `custom_components/school_canteen/manifest.json` and `const.py`
+2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-school-canteen/blob/main/CHANGELOG.md)
+3. Merge a `feat` or `fix` pull request: the **Release** workflow creates the tag and the GitHub release with the changelog sections as notes
+
+## Translations
+
+The integration follows the language of Home Assistant. Currently supported:
+
+| Language | Code |
+|---|---|
+| English | `en` |
+| Français | `fr` |
+| Deutsch | `de` |
+| Español | `es` |
+| Српски | `sr` |
+| Srpski (latinica) | `sr-Latn` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português | `pt` |
+| Português (Brasil) | `pt-BR` |
+| Polski | `pl` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
+
+Menus themselves are published in French.
+
+## License
+
+[MIT](https://github.com/juju35/ha-school-canteen/blob/main/LICENSE)
+
+Menu data: Rennes Métropole open data portal. Not affiliated with the City of Rennes.
+
+## Support
+
+If you find this project useful, you can support its development:
+
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>

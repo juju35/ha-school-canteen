@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Comedor escolar",
+        "description": "Elija la escuela cuyos menús de comedor quiere seguir. Los menús proceden del portal de datos abiertos de Rennes Métropole.",
+        "data": {
+          "school_id": "Escuela"
+        },
+        "data_description": {
+          "school_id": "Escuelas infantiles y de primaria públicas de Rennes."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Esta escuela ya se sigue.",
+      "cannot_connect": "No se puede acceder al portal de datos abiertos de Rennes Métropole. Inténtelo más tarde.",
+      "no_schools": "El portal de datos abiertos no incluye ninguna escuela."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Merienda",
+        "data": {
+          "snack": "Merienda mostrada"
+        },
+        "data_description": {
+          "snack": "Los alumnos de infantil y de primaria tienen meriendas distintas. Automático sigue el tipo de escuela."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snack": {
+      "options": {
+        "auto": "Automático",
+        "kindergarten": "Infantil",
+        "elementary": "Primaria"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Almuerzo de hoy",
+        "state_attributes": {
+          "date": {
+            "name": "Fecha"
+          },
+          "starter": {
+            "name": "Entrante"
+          },
+          "main": {
+            "name": "Plato principal"
+          },
+          "side": {
+            "name": "Guarnición"
+          },
+          "dairy": {
+            "name": "Lácteo"
+          },
+          "dessert": {
+            "name": "Postre"
+          },
+          "snack": {
+            "name": "Merienda"
+          }
+        }
+      },
+      "next": {
+        "name": "Próximo almuerzo",
+        "state_attributes": {
+          "date": {
+            "name": "Fecha"
+          },
+          "starter": {
+            "name": "Entrante"
+          },
+          "main": {
+            "name": "Plato principal"
+          },
+          "side": {
+            "name": "Guarnición"
+          },
+          "dairy": {
+            "name": "Lácteo"
+          },
+          "dessert": {
+            "name": "Postre"
+          },
+          "snack": {
+            "name": "Merienda"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "menu": {
+        "name": "Menú del comedor"
+      }
+    }
+  }
+}
