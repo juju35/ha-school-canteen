@@ -66,8 +66,11 @@ data portal (Explore API v2.1), datasets `ecoles-rennes` (school → supply sect
 Toulouse (`toulouse.py`): Toulouse Métropole portal dataset `menus` (lower-case fields, one row per dish,
 `ordre_plat` = course, `libelle_population_cible` `.Maternelle`/`.Primaire`, `PSV*` codes = meatless), one
 city-wide menu per population; fallback on its data.gouv.fr copy (tabular API, capitalised columns).
-La Rochelle (`larochelle.py`): one CSV in the national `menus collectifs` format (SCDL), read whole; school kitchens
-are the `… SCOLAIRE` restaurants, `menuRestaurantConvive` maternelle/élémentaire, `menuPlatRegime` `[]` = standard menu.
+La Rochelle and any other town (`scdl.py`): one CSV in the national `menus collectifs` format (SCDL), read whole
+(`,` or `;`); school kitchens = restaurant type maternelle/élémentaire or `… SCOLAIRE`, kitchen key `menuRestaurantId`
+else `menuRestaurantNom`, `menuRestaurantConvive` maternelle/élémentaire, empty diet (`[]`) = standard menu. La Rochelle's
+file is found again on its dataset page (`ctx-dataset-schema` → `resources_versions`) when gone; other towns use the
+address given in the flow or the `csv_url` option. A source down for 24 h raises the `source_unreachable` repair issue.
 Tests use recorded-shape fixtures (`tests/conftest.py`): no network in tests.
 
 ## Translations

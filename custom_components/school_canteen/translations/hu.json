@@ -25,17 +25,31 @@
           "kind": "Étlap"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Másik település (nemzeti formátum)",
+        "description": "A település fájljának címe a „menus collectifs” nemzeti formátumban (CSV), ahogy a nyílt adatportálján szerepel.",
+        "data": {
+          "csv_url": "Az étlapfájl címe"
+        },
+        "data_description": {
+          "csv_url": "CSV-fájl a „menus collectifs” nemzeti formátumban."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Válassza ki az iskolai konyhát és a követendő tanulókat: minden konyha ellátja az óvodásait és az általános iskolásait.",
         "data": {
           "school_id": "Iskola"
         }
       }
     },
+    "error": {
+      "invalid_file": "Ez a cím nem ad étlapfájlt a nemzeti formátumban.",
+      "no_kitchens": "A fájl nem tartalmaz iskolai konyhát."
+    },
     "abort": {
       "already_configured": "Ezt az iskolát már követi.",
-      "cannot_connect": "A Rennes Métropole nyílt adatportálja nem érhető el. Próbálja újra később.",
+      "cannot_connect": "A nyílt adatportál nem érhető el. Próbálja újra később.",
       "no_schools": "A nyílt adatportál egyetlen iskolát sem tartalmaz."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Uzsonna",
         "data": {
-          "snack": "Megjelenített uzsonna"
+          "snack": "Megjelenített uzsonna",
+          "csv_url": "Az étlapfájl címe"
         },
         "data_description": {
-          "snack": "Az óvodások és az általános iskolások más uzsonnát kapnak. Az automatikus az iskola típusát követi."
+          "snack": "Az óvodások és az általános iskolások más uzsonnát kapnak. Az automatikus az iskola típusát követi.",
+          "csv_url": "Hagyja üresen az iskola hozzáadásakor választott cím megtartásához."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Adjon meg https:// kezdetű címet."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "A menza étlapjai nem érhetők el: {school}",
+      "description": "{school} étlapjai egy napja nem olvashatók. A forrás ({publisher}) talán áthelyezte őket: ellenőrizze: {url}. Nemzeti formátumot használó településnél adja meg az új fájlcímet az integráció beállításaiban."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Másik település (nemzeti formátum)"
       }
     },
     "kind": {

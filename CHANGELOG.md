@@ -3,7 +3,11 @@
 ## 1.2.0 - 2026-12-12
 
 ### Features
-- **La Rochelle**: follow a school kitchen of the city, for its kindergarten or its elementary pupils (La Rochelle agglomeration open data, national `menus collectifs` format). The standard menu is shown; a main course that is also the meatless menu gets the `vegetarian` label, and organic, Label Rouge, AOP and Bleu-Blanc-Cœur dishes get their labels.
+- **La Rochelle**: follow a school kitchen of the city, for its kindergarten or its elementary pupils (La Rochelle agglomeration open data, national `menus collectifs` format). The standard menu is shown; a main course that is also the meatless menu gets the `vegetarian` label, and organic, Label Rouge, AOP and Bleu-Blanc-Cœur dishes get their labels. If the file moves, its new address is found on the dataset page.
+- **Any other town** publishing the national `menus collectifs` format: give the address of its CSV file, then pick the school kitchen.
+- Option **Menus file address** (`menus collectifs` towns): read the menus from another address without waiting for a release.
+- A **repair issue** shows in Settings → Repairs when the menus of a school could not be read for a day; it goes away once they are read again.
+- The "cannot connect" message no longer names Rennes Métropole.
 
 ## 1.1.0 - 2026-12-12
 

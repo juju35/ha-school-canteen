@@ -1,7 +1,8 @@
-"""School canteen menus of the kindergartens and elementary schools of Rennes.
+"""School canteen menus of French towns publishing them as open data.
 
-The menus come from the Rennes Métropole open data portal: one entry per followed school, whose
-supply sector decides the menus it serves.
+Rennes (one entry per school, whose supply sector decides its menus), Toulouse (one menu per kind of pupils for the
+whole city), La Rochelle and any town publishing the national "menus collectifs" format (one entry per school kitchen
+and kind of pupils).
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.typing import ConfigType
 
-from .const import DOMAIN
+from .const import CONF_CSV_URL, DOMAIN
 from .coordinator import CanteenConfigEntry, CanteenCoordinator
 from .frontend import async_register_resource, async_remove_resource, async_setup_frontend
 
@@ -50,8 +51,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: CanteenConfigEntry) -> b
 
 
 async def _options_updated(hass: HomeAssistant, entry: CanteenConfigEntry) -> None:
-    """The snack option changes the states: write them again."""
-    entry.runtime_data.async_update_listeners()
+    """The snack option changes the states: write them again; a new file address needs a reload."""
+    coordinator = entry.runtime_data
+    if coordinator.scdl is not None and entry.options.get(CONF_CSV_URL, coordinator.csv_url) != coordinator.csv_url:
+        hass.config_entries.async_schedule_reload(entry.entry_id)
+        return
+    coordinator.async_update_listeners()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: CanteenConfigEntry) -> bool:

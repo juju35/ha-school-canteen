@@ -25,17 +25,31 @@
           "kind": "Jedálny lístok"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Iná obec (národný formát)",
+        "description": "Adresa súboru obce v národnom formáte „menus collectifs“ (CSV), ako je uvedená na jej portáli otvorených údajov.",
+        "data": {
+          "csv_url": "Adresa súboru jedálnych lístkov"
+        },
+        "data_description": {
+          "csv_url": "Súbor CSV v národnom formáte „menus collectifs“."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Vyberte školskú jedáleň a žiakov na sledovanie: každá jedáleň obsluhuje svojich škôlkarov a žiakov základnej školy.",
         "data": {
           "school_id": "Škola"
         }
       }
     },
+    "error": {
+      "invalid_file": "Na tejto adrese nie je súbor jedálnych lístkov v národnom formáte.",
+      "no_kitchens": "Súbor neobsahuje žiadnu školskú jedáleň."
+    },
     "abort": {
       "already_configured": "Táto škola sa už sleduje.",
-      "cannot_connect": "Portál otvorených údajov Rennes Métropole je nedostupný. Skúste to neskôr.",
+      "cannot_connect": "Portál otvorených údajov je nedostupný. Skúste to neskôr.",
       "no_schools": "Portál otvorených údajov neuvádza žiadnu školu."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Olovrant",
         "data": {
-          "snack": "Zobrazený olovrant"
+          "snack": "Zobrazený olovrant",
+          "csv_url": "Adresa súboru jedálnych lístkov"
         },
         "data_description": {
-          "snack": "Deti v materskej škole a žiaci základnej školy dostávajú rôzny olovrant. Automaticky podľa typu školy."
+          "snack": "Deti v materskej škole a žiaci základnej školy dostávajú rôzny olovrant. Automaticky podľa typu školy.",
+          "csv_url": "Nechajte prázdne, ak chcete ponechať adresu zvolenú pri pridaní školy."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Zadajte adresu, ktorá začína https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Jedálne lístky jedálne sú nedostupné: {school}",
+      "description": "Jedálne lístky {school} sa už deň nedajú načítať. Zdroj ({publisher}) ich možno presunul: skontrolujte {url}. Pri obci v národnom formáte zadajte novú adresu súboru v možnostiach integrácie."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Iná obec (národný formát)"
       }
     },
     "kind": {

@@ -181,6 +181,16 @@ def la_rochelle_csv() -> str:
     return (Path(__file__).parent / "fixtures" / "larochelle_menus.csv").read_text(encoding="utf-8")
 
 
+LA_ROCHELLE_PAGE = (
+    "https://opendata.agglo-larochelle.fr/visualisation/information/?id=792b913c-e098-4215-b4d5-d987f8b50e85"
+)
+
+
+def la_rochelle_page() -> str:
+    """The dataset page, reduced to the dataset description carrying the file's versions."""
+    return (Path(__file__).parent / "fixtures" / "larochelle_page.html").read_text(encoding="utf-8")
+
+
 @pytest.fixture
 def la_rochelle_entry() -> MockConfigEntry:
     return MockConfigEntry(
@@ -190,6 +200,8 @@ def la_rochelle_entry() -> MockConfigEntry:
         data={
             "city": "la_rochelle",
             CONF_SCHOOL_ID: 15,
+            "restaurant": "15",
+            "publisher": "Ville de La Rochelle",
             CONF_SCHOOL_NAME: "Raymond Bouchet – élémentaire",
             CONF_SECTOR: 0,
             CONF_KIND: "elementary",

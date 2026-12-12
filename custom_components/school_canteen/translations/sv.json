@@ -25,17 +25,31 @@
           "kind": "Matsedel"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Annan kommun (nationellt format)",
+        "description": "Adressen till kommunens fil i det nationella formatet \"menus collectifs\" (CSV), så som den anges på dess portal för öppna data.",
+        "data": {
+          "csv_url": "Adress till matsedelsfilen"
+        },
+        "data_description": {
+          "csv_url": "En CSV-fil i det nationella formatet \"menus collectifs\"."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Välj skolköket och eleverna att följa: varje kök serverar sina förskole- och grundskoleelever.",
         "data": {
           "school_id": "Skola"
         }
       }
     },
+    "error": {
+      "invalid_file": "Den här adressen ger ingen matsedelsfil i det nationella formatet.",
+      "no_kitchens": "Filen innehåller inget skolkök."
+    },
     "abort": {
       "already_configured": "Den här skolan följs redan.",
-      "cannot_connect": "Rennes Métropoles portal för öppna data går inte att nå. Försök igen senare.",
+      "cannot_connect": "Portalen för öppna data kan inte nås. Försök igen senare.",
       "no_schools": "Portalen för öppna data listar ingen skola."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Mellanmål",
         "data": {
-          "snack": "Visat mellanmål"
+          "snack": "Visat mellanmål",
+          "csv_url": "Adress till matsedelsfilen"
         },
         "data_description": {
-          "snack": "Barn i förskola och grundskola får olika mellanmål. Automatiskt följer skoltypen."
+          "snack": "Barn i förskola och grundskola får olika mellanmål. Automatiskt följer skoltypen.",
+          "csv_url": "Lämna tomt för att behålla adressen som valdes när skolan lades till."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Ange en adress som börjar med https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Skolmatsedlar onåbara: {school}",
+      "description": "Matsedlarna för {school} har inte kunnat läsas på ett dygn. Källan ({publisher}) kan ha flyttat dem: kontrollera {url}. För en kommun med det nationella formatet anger du den nya filadressen i integrationens alternativ."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Annan kommun (nationellt format)"
       }
     },
     "kind": {

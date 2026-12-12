@@ -25,17 +25,31 @@
           "kind": "Menü"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Andere Gemeinde (nationales Format)",
+        "description": "Adresse der Datei der Gemeinde im nationalen Format „menus collectifs“ (CSV), wie auf ihrem Open-Data-Portal angegeben.",
+        "data": {
+          "csv_url": "Adresse der Menüdatei"
+        },
+        "data_description": {
+          "csv_url": "Eine CSV-Datei im nationalen Format „menus collectifs“."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Wählen Sie die Schulküche und die Schüler, die verfolgt werden sollen: Jede Küche versorgt ihre Vorschul- und Grundschulkinder.",
         "data": {
           "school_id": "Schule"
         }
       }
     },
+    "error": {
+      "invalid_file": "Unter dieser Adresse liegt keine Menüdatei im nationalen Format.",
+      "no_kitchens": "Die Datei enthält keine Schulküche."
+    },
     "abort": {
       "already_configured": "Diese Schule wird bereits verfolgt.",
-      "cannot_connect": "Das Open-Data-Portal von Rennes Métropole ist nicht erreichbar. Versuchen Sie es später erneut.",
+      "cannot_connect": "Das Open-Data-Portal ist nicht erreichbar. Versuchen Sie es später erneut.",
       "no_schools": "Das Open-Data-Portal listet keine Schule."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Nachmittagssnack",
         "data": {
-          "snack": "Angezeigter Snack"
+          "snack": "Angezeigter Snack",
+          "csv_url": "Adresse der Menüdatei"
         },
         "data_description": {
-          "snack": "Vorschul- und Grundschulkinder bekommen unterschiedliche Nachmittagssnacks. Automatisch richtet sich nach dem Schultyp."
+          "snack": "Vorschul- und Grundschulkinder bekommen unterschiedliche Nachmittagssnacks. Automatisch richtet sich nach dem Schultyp.",
+          "csv_url": "Leer lassen, um die beim Hinzufügen der Schule gewählte Adresse zu behalten."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Geben Sie eine Adresse ein, die mit https:// beginnt."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Kantinenmenüs nicht erreichbar: {school}",
+      "description": "Die Menüs von {school} konnten seit einem Tag nicht gelesen werden. Die Quelle ({publisher}) hat sie möglicherweise verschoben: Prüfen Sie {url}. Bei einer Gemeinde im nationalen Format geben Sie die neue Dateiadresse in den Optionen der Integration ein."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Andere Gemeinde (nationales Format)"
       }
     },
     "kind": {

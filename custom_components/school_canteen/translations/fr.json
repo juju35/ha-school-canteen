@@ -25,17 +25,31 @@
           "kind": "Menu"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Autre commune (format national)",
+        "description": "Adresse du fichier de la commune au format national « menus collectifs » (CSV), telle qu'indiquée sur son portail open data.",
+        "data": {
+          "csv_url": "Adresse du fichier des menus"
+        },
+        "data_description": {
+          "csv_url": "Un fichier CSV au format national « menus collectifs »."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Choisissez le restaurant scolaire et les élèves à suivre : chaque restaurant sert ses élèves de maternelle et d'élémentaire.",
         "data": {
           "school_id": "École"
         }
       }
     },
+    "error": {
+      "invalid_file": "Cette adresse ne donne pas de fichier de menus au format national.",
+      "no_kitchens": "Le fichier ne contient aucun restaurant scolaire."
+    },
     "abort": {
       "already_configured": "Cette école est déjà suivie.",
-      "cannot_connect": "Le portail open data de Rennes Métropole est injoignable. Réessayez plus tard.",
+      "cannot_connect": "Le portail open data est injoignable. Réessayez plus tard.",
       "no_schools": "Le portail open data ne liste aucune école."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Goûter",
         "data": {
-          "snack": "Goûter affiché"
+          "snack": "Goûter affiché",
+          "csv_url": "Adresse du fichier des menus"
         },
         "data_description": {
-          "snack": "Les maternelles et les élémentaires n'ont pas le même goûter. Automatique suit le type de l'école."
+          "snack": "Les maternelles et les élémentaires n'ont pas le même goûter. Automatique suit le type de l'école.",
+          "csv_url": "Laissez vide pour garder l'adresse choisie à l'ajout de l'école."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Saisissez une adresse commençant par https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Menus de cantine injoignables : {school}",
+      "description": "Les menus de {school} n'ont pas pu être lus depuis un jour. La source ({publisher}) les a peut-être déplacés : vérifiez {url}. Pour une commune au format national, saisissez la nouvelle adresse du fichier dans les options de l'intégration."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Autre commune (format national)"
       }
     },
     "kind": {

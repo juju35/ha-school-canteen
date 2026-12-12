@@ -23,6 +23,7 @@ Supported cities (France), from their open data portals:
 | Rennes | one public kindergarten or elementary school | [Rennes Métropole open data](https://data.rennesmetropole.fr/explore/dataset/menus-cantines/) |
 | Toulouse | the kindergarten or the elementary menu, the same for every school of the city | [Toulouse Métropole open data](https://data.toulouse-metropole.fr/explore/dataset/menus/) |
 | La Rochelle | one school kitchen, for its kindergarten or its elementary pupils | [La Rochelle agglomeration open data](https://opendata.agglo-larochelle.fr/visualisation/information/?id=792b913c-e098-4215-b4d5-d987f8b50e85) |
+| Any other town | one school kitchen, from the town's file in the national [`menus collectifs`](https://schema.data.gouv.fr/scdl/menus-collectifs/) format | the address of the town's CSV file |
 
 You pick the city, then the school (or menu) to follow; add the integration once per school.
 
@@ -30,7 +31,7 @@ You pick the city, then the school (or menu) to follow; add the integration once
 
 ## Features
 
-- Choice of the city, then of the school among every public kindergarten and elementary school of Rennes, the kindergarten or elementary menu of Toulouse, or a school kitchen of La Rochelle
+- Choice of the city, then of the school among every public kindergarten and elementary school of Rennes, the kindergarten or elementary menu of Toulouse, or a school kitchen of La Rochelle or of any town publishing the national `menus collectifs` format
 - `sensor` **Today's lunch**: the main course as state, every course as attributes
 - `sensor` **Next lunch**: the next day with a lunch (skips weekends, holidays and public holidays), plus the next 10 lunches
 - `calendar` **Canteen menu**: one all-day event per lunch, the main course as title and every course in the description
@@ -210,6 +211,15 @@ If the portal can't be reached, its copy on data.gouv.fr is read instead.
 **La Rochelle**: the `menus collectifs` file of the La Rochelle agglomeration portal (national format, one row per
 dish, published every week about three weeks ahead). Each school kitchen serves its kindergarten and its elementary
 pupils; the standard menu is shown, and a main course that is also served in the meatless menu is labelled vegetarian.
+If the file moves, its new address is read on the dataset page.
+
+**Any other town**: choose *Another town (national format)* and paste the address of the town's CSV file in the
+[`menus collectifs`](https://schema.data.gouv.fr/scdl/menus-collectifs/) format (often found on its open data portal or
+on data.gouv.fr). Commas or semicolons, with or without restaurant ids, are both read. For these towns, the
+**Menus file address** option reads the menus from a new address without a release.
+
+When the menus of a school cannot be read for a day, a notice shows in **Settings → Repairs** with the source's link;
+it goes away once they are read again.
 
 To report a problem, download the diagnostics from **Settings → Devices & services → School Canteen → ⋮ → Download diagnostics** and attach them to the issue.
 

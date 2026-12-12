@@ -25,17 +25,31 @@
           "kind": "Menu"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Altro comune (formato nazionale)",
+        "description": "Indirizzo del file del comune nel formato nazionale «menus collectifs» (CSV), come indicato sul suo portale open data.",
+        "data": {
+          "csv_url": "Indirizzo del file dei menu"
+        },
+        "data_description": {
+          "csv_url": "Un file CSV nel formato nazionale «menus collectifs»."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Scegli la mensa scolastica e gli alunni da seguire: ogni mensa serve gli alunni dell'infanzia e della primaria.",
         "data": {
           "school_id": "Scuola"
         }
       }
     },
+    "error": {
+      "invalid_file": "Questo indirizzo non fornisce un file di menu nel formato nazionale.",
+      "no_kitchens": "Il file non contiene alcuna mensa scolastica."
+    },
     "abort": {
       "already_configured": "Questa scuola è già seguita.",
-      "cannot_connect": "Il portale open data di Rennes Métropole non è raggiungibile. Riprova più tardi.",
+      "cannot_connect": "Il portale open data non è raggiungibile. Riprova più tardi.",
       "no_schools": "Il portale open data non elenca alcuna scuola."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Merenda",
         "data": {
-          "snack": "Merenda mostrata"
+          "snack": "Merenda mostrata",
+          "csv_url": "Indirizzo del file dei menu"
         },
         "data_description": {
-          "snack": "Gli alunni dell'infanzia e della primaria hanno merende diverse. Automatico segue il tipo di scuola."
+          "snack": "Gli alunni dell'infanzia e della primaria hanno merende diverse. Automatico segue il tipo di scuola.",
+          "csv_url": "Lascia vuoto per mantenere l'indirizzo scelto all'aggiunta della scuola."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Inserisci un indirizzo che inizia con https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Menu della mensa non raggiungibili: {school}",
+      "description": "I menu di {school} non sono leggibili da un giorno. La fonte ({publisher}) potrebbe averli spostati: controlla {url}. Per un comune con il formato nazionale, inserisci il nuovo indirizzo del file nelle opzioni dell'integrazione."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Altro comune (formato nazionale)"
       }
     },
     "kind": {

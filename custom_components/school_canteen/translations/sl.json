@@ -25,17 +25,31 @@
           "kind": "Jedilnik"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Druga občina (nacionalni format)",
+        "description": "Naslov datoteke občine v nacionalnem formatu »menus collectifs« (CSV), kot je naveden na njenem portalu odprtih podatkov.",
+        "data": {
+          "csv_url": "Naslov datoteke z jedilniki"
+        },
+        "data_description": {
+          "csv_url": "Datoteka CSV v nacionalnem formatu »menus collectifs«."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Izberite šolsko kuhinjo in učence za spremljanje: vsaka kuhinja oskrbuje svoje otroke iz vrtca in osnovne šole.",
         "data": {
           "school_id": "Šola"
         }
       }
     },
+    "error": {
+      "invalid_file": "Na tem naslovu ni datoteke z jedilniki v nacionalnem formatu.",
+      "no_kitchens": "Datoteka ne vsebuje nobene šolske kuhinje."
+    },
     "abort": {
       "already_configured": "To šolo že spremljate.",
-      "cannot_connect": "Portal odprtih podatkov Rennes Métropole ni dosegljiv. Poskusite znova pozneje.",
+      "cannot_connect": "Portal odprtih podatkov ni dosegljiv. Poskusite znova pozneje.",
       "no_schools": "Portal odprtih podatkov ne navaja nobene šole."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Popoldanska malica",
         "data": {
-          "snack": "Prikazana malica"
+          "snack": "Prikazana malica",
+          "csv_url": "Naslov datoteke z jedilniki"
         },
         "data_description": {
-          "snack": "Otroci v vrtcu in učenci osnovne šole dobijo različno popoldansko malico. Samodejno sledi vrsti šole."
+          "snack": "Otroci v vrtcu in učenci osnovne šole dobijo različno popoldansko malico. Samodejno sledi vrsti šole.",
+          "csv_url": "Pustite prazno, da ohranite naslov, izbran ob dodajanju šole."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Vnesite naslov, ki se začne s https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Jedilniki menze niso dosegljivi: {school}",
+      "description": "Jedilnikov za {school} že en dan ni mogoče prebrati. Vir ({publisher}) jih je morda premaknil: preverite {url}. Za občino v nacionalnem formatu vnesite nov naslov datoteke v možnostih integracije."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Druga občina (nacionalni format)"
       }
     },
     "kind": {

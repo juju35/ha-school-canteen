@@ -8,18 +8,8 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import Meal
-from .const import CITY_LA_ROCHELLE, CITY_RENNES, CITY_TOULOUSE, COURSES, DOMAIN
+from .const import COURSES, DOMAIN
 from .coordinator import CanteenCoordinator
-from .larochelle import PORTAL_URL as LA_ROCHELLE_PORTAL_URL
-from .toulouse import PORTAL_URL as TOULOUSE_PORTAL_URL
-
-PORTAL_URL = "https://data.rennesmetropole.fr/explore/dataset/menus-cantines/"
-# Who publishes the menus of each city, and where.
-PUBLISHERS = {
-    CITY_RENNES: ("Ville de Rennes", PORTAL_URL),
-    CITY_TOULOUSE: ("Ville de Toulouse", TOULOUSE_PORTAL_URL),
-    CITY_LA_ROCHELLE: ("Ville de La Rochelle", LA_ROCHELLE_PORTAL_URL),
-}
 
 
 class CanteenEntity(CoordinatorEntity[CanteenCoordinator]):
@@ -30,7 +20,7 @@ class CanteenEntity(CoordinatorEntity[CanteenCoordinator]):
     def __init__(self, coordinator: CanteenCoordinator, key: str) -> None:
         super().__init__(coordinator)
         entry = coordinator.config_entry
-        manufacturer, url = PUBLISHERS.get(coordinator.city, PUBLISHERS[CITY_RENNES])
+        manufacturer, url = coordinator.publisher
         self._attr_translation_key = key
         self._attr_unique_id = f"{entry.unique_id or entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(

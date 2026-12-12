@@ -25,17 +25,31 @@
           "kind": "Menu"
         }
       },
-      "la_rochelle": {
-        "title": "La Rochelle",
+      "other": {
+        "title": "Anden kommune (nationalt format)",
+        "description": "Adressen på kommunens fil i det nationale format \"menus collectifs\" (CSV), som angivet på dens open data-portal.",
+        "data": {
+          "csv_url": "Adresse på menufilen"
+        },
+        "data_description": {
+          "csv_url": "En CSV-fil i det nationale format \"menus collectifs\"."
+        }
+      },
+      "kitchen": {
+        "title": "{town}",
         "description": "Vælg skolekøkkenet og eleverne, der skal følges: hvert køkken betjener sine førskole- og grundskoleelever.",
         "data": {
           "school_id": "Skole"
         }
       }
     },
+    "error": {
+      "invalid_file": "Denne adresse giver ikke en menufil i det nationale format.",
+      "no_kitchens": "Filen indeholder intet skolekøkken."
+    },
     "abort": {
       "already_configured": "Denne skole følges allerede.",
-      "cannot_connect": "Rennes Métropoles portal for åbne data kan ikke nås. Prøv igen senere.",
+      "cannot_connect": "Open data-portalen kan ikke nås. Prøv igen senere.",
       "no_schools": "Portalen for åbne data viser ingen skoler."
     }
   },
@@ -44,12 +58,23 @@
       "init": {
         "title": "Eftermiddagssnack",
         "data": {
-          "snack": "Vist snack"
+          "snack": "Vist snack",
+          "csv_url": "Adresse på menufilen"
         },
         "data_description": {
-          "snack": "Børn i førskole og grundskole får forskellige eftermiddagssnacks. Automatisk følger skoletypen."
+          "snack": "Børn i førskole og grundskole får forskellige eftermiddagssnacks. Automatisk følger skoletypen.",
+          "csv_url": "Lad stå tomt for at beholde adressen, der blev valgt, da skolen blev tilføjet."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Angiv en adresse, der begynder med https://."
+    }
+  },
+  "issues": {
+    "source_unreachable": {
+      "title": "Kantinemenuer utilgængelige: {school}",
+      "description": "Menuerne for {school} har ikke kunnet læses i et døgn. Kilden ({publisher}) har måske flyttet dem: tjek {url}. For en kommune i det nationale format skal du angive den nye filadresse i integrationens indstillinger."
     }
   },
   "selector": {
@@ -64,7 +89,8 @@
       "options": {
         "rennes": "Rennes",
         "toulouse": "Toulouse",
-        "la_rochelle": "La Rochelle"
+        "la_rochelle": "La Rochelle",
+        "other": "Anden kommune (nationalt format)"
       }
     },
     "kind": {
