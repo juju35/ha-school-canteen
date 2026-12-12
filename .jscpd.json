@@ -11,7 +11,8 @@
     "**/test/**",
     "**/.git/**",
     "**/*.min.js",
-    "**/translations/**"
+    "**/translations/**",
+    "**/strings.json"
   ],
   "reporters": [
     "console",
