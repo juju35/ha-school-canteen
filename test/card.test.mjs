@@ -183,6 +183,29 @@ test('weekend: Monday and Tuesday side by side, next week in the strip', () => {
   assert.match(mini, /Tuesday: Breaded fish/);
 });
 
+test('holidays: the next lunch goes by its date, never as tomorrow', () => {
+  const closed = (date) => ({ date, served: false, closed_reason: 'Holidays', labels: [] });
+  const next = meal('2027-01-05', 'Omelette');
+  const week = [closed('2026-12-21'), closed('2026-12-22')];
+  const h = hass({ today: week[0], next, week });
+  const html = render('school-canteen-card', h).shadowRoot.innerHTML;
+  assert.doesNotMatch(html, /Tomorrow/);
+  assert.match(html, /<div class="eye">Tue, Jan 5<\/div>/);
+  assert.match(render('school-canteen-mini-card', h).shadowRoot.innerHTML, /Tue, Jan 5: Omelette/);
+  // Nothing published after the holidays: tomorrow is a day off, with the reason.
+  const none = render('school-canteen-card', hass({ today: week[0], next: {}, week })).shadowRoot.innerHTML;
+  assert.match(none, /Tomorrow · Tue<\/div><div class="main">Holidays/);
+  // A Saturday in the holidays: the dates too.
+  const saturday = hass({ today: closed('2026-12-26'), next: { ...next, upcoming: [next] } });
+  assert.match(render('school-canteen-card', saturday).shadowRoot.innerHTML, /<div class="eye">Tue, Jan 5<\/div>/);
+});
+
+test('Friday: the next lunch is Monday, not tomorrow', () => {
+  const html = render('school-canteen-card', hass({ today: NEXT, next: meal('2027-03-15', 'Lentil balls') })).shadowRoot.innerHTML;
+  assert.doesNotMatch(html, /Tomorrow/);
+  assert.match(html, /<div class="eye">Monday<\/div>/);
+});
+
 test('weekday: the strip is this week', () => {
   const html = render('school-canteen-card', hass({ today: TODAY, next: NEXT, week: [TODAY, NEXT] })).shadowRoot.innerHTML;
   assert.match(html, />This week</);

@@ -2,7 +2,7 @@
  * School Canteen card: today's and tomorrow's school lunch side by side, and the week.
  * Served by the school_canteen integration (https://github.com/juju35/ha-school-canteen).
  */
-const SCHOOL_CANTEEN_CARD_VERSION = '1.3.1';
+const SCHOOL_CANTEEN_CARD_VERSION = '1.3.2';
 
 // UI strings, one entry per language (course names and labels included).
 const STRINGS = {
@@ -116,6 +116,22 @@ function dayName(hass, iso, style = 'short') {
   }
 }
 
+/** Days from one ISO date to another. */
+function daysBetween(from, to) {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
+}
+
+/** The name of a coming day: its weekday, with the date when it is a week away or more (after a holiday). */
+function comingDay(hass, today, iso) {
+  if (!iso || daysBetween(today, iso) < 7) return dayName(hass, iso, 'long');
+  return new Intl.DateTimeFormat(hass?.locale?.language || 'en', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
+
 function isNight(hass, config) {
   if (config.illustration_theme === 'night') return true;
   if (config.illustration_theme === 'day') return false;
@@ -175,14 +191,16 @@ function columns(model) {
       [model.upcoming[1] || null, 'tomorrow', true],
     ];
   }
+  // The next lunch is not always tomorrow (Friday, eve of a public holiday, holidays): then it goes by its own day.
+  const next = model.next || model.week.find((day) => daysBetween(model.today.date, day.date) === 1) || null;
   return [
     [model.today, 'today', false],
-    [model.next, 'tomorrow', false],
+    [next, 'tomorrow', Boolean(next) && daysBetween(model.today.date, next.date) !== 1],
   ];
 }
 
-function dayColumn(hass, config, meal, kind, byDay = false) {
-  const eye = byDay ? dayName(hass, meal?.date, 'long') : `${tr(hass, kind)} · ${dayName(hass, meal?.date)}`;
+function dayColumn(hass, config, today, meal, kind, byDay = false) {
+  const eye = byDay ? comingDay(hass, today, meal?.date) : `${tr(hass, kind)} · ${dayName(hass, meal?.date)}`;
   if (!meal?.served || !meal.main) {
     const reason = meal?.closed_reason || (meal ? tr(hass, 'no_lunch') : tr(hass, 'no_menu'));
     return `<div class="day ${kind} closed"><div class="eye">${esc(meal ? eye : byDay ? '' : tr(hass, kind))}</div><div class="main">${esc(reason)}</div><div class="side">${esc(tr(hass, 'no_lunch'))}</div></div>`;
@@ -265,9 +283,9 @@ function headerHtml(hass, config, model, mini, expanded) {
   if (mini && !expanded) {
     const [[first], [second]] = columns(model);
     const firstText = model.weekend
-      ? `${dayName(hass, first?.date, 'long')}: ${first?.main || tr(hass, 'no_menu')}`
+      ? `${comingDay(hass, model.today.date, first?.date)}: ${first?.main || tr(hass, 'no_menu')}`
       : `${tr(hass, 'today')}: ${served ? model.today.main : model.today.closed_reason || tr(hass, 'no_lunch')}`;
-    const secondText = second?.main ? `${dayName(hass, second.date, 'long')}: ${second.main}` : '';
+    const secondText = second?.main ? `${comingDay(hass, model.today.date, second.date)}: ${second.main}` : '';
     sub = `<div class="slugs"><span class="slug today">${esc(firstText)}</span>${
       secondText ? `<span class="slug next">${esc(secondText)}</span>` : ''
     }</div>`;
@@ -458,7 +476,7 @@ class SchoolCanteenBaseCard extends HTMLElement {
       const full =
         !mini || this._expanded
           ? `<div class="two">${columns(model)
-              .map(([meal, kind, byDay]) => dayColumn(hass, config, meal, kind, byDay))
+              .map(([meal, kind, byDay]) => dayColumn(hass, config, model.today.date, meal, kind, byDay))
               .join('')}</div>${
               config.show_week !== false ? weekHtml(hass, model, this._grid) : ''
             }`

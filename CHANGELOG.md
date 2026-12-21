@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 - 2026-12-21
+
+### Fixes
+- Card and mini card: the next lunch is no longer titled "Tomorrow" when it is on a later day (holidays, eve of a public holiday, Friday). It shows its own day, with the date when it is a week away or more.
+
 ## 1.3.1 - 2026-12-21
 
 ### Fixes

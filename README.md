@@ -62,6 +62,8 @@ Today's and tomorrow's lunch side by side, with the labels of each meal, and the
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-no-lunch.png" alt="Day without lunch" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/card-no-lunch-dark.png" alt="Day without lunch, dark theme" width="400"> |
 
+**Holidays**: "Tomorrow" is only the day after today. When the next lunch is later (holidays, public holiday, Friday), its column shows its own day, with the date when it is a week away or more.
+
 **Weekend**: on Saturday and Sunday the two columns show Monday's and Tuesday's lunch, and the strip the coming week.
 
 | Light | Dark |
