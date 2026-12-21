@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.3 - 2026-12-21
+
+### Fixes
+- The day classes resume after a school break has its lunch again when the closures come from the ministry's calendar (it was counted as the last day of the break).
+- The menus are read again once Home Assistant has started, so that the school and public holiday calendars are taken into account right after a restart.
+
 ## 1.3.2 - 2026-12-21
 
 ### Fixes

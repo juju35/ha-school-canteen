@@ -31,14 +31,14 @@ def _day(value: str) -> date:
 
 
 def school_days(rows: list[dict[str, Any]]) -> dict[date, str]:
-    """The ministry gives inclusive local dates, even for a one-day bridge."""
+    """The ministry's end date is the day classes resume, or the day itself for a one-day bridge."""
     days = {}
     for row in rows:
         title = row.get("description", "")
         if row.get("population") == "Enseignants" or not re.match(r"^(vacances|pont)\b", title, re.IGNORECASE):
             continue
         first, last = _day(row["start_date"]), _day(row["end_date"])
-        for offset in range(min(120, (last - first).days + 1)):
+        for offset in range(min(120, max(1, (last - first).days))):
             days[first + timedelta(days=offset)] = title
     return days
 

@@ -7,7 +7,8 @@ from datetime import datetime, timedelta
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.core import HomeAssistant
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.core import CoreState, HomeAssistant, SupportsResponse
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
@@ -149,3 +150,23 @@ async def test_unload_and_diagnostics(hass: HomeAssistant, portal, entry, friday
     assert [meal["day"] for meal in diagnostics["meals"]] == ["2027-03-12", "2027-03-15", "2027-03-16", "2027-03-17"]
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_menus_read_again_once_started(hass: HomeAssistant, portal, entry, friday) -> None:
+    """During the start the calendars may not be loaded yet: the closures are read again after it."""
+    hass.set_state(CoreState.starting)
+    await _setup(hass, entry)
+    assert hass.states.get(_entity(hass, "sensor", "next")).attributes["date"] == "2027-03-15"
+
+    async def events(call):
+        rows = [{"start": "2027-03-15", "end": "2027-03-16", "summary": "Pont"}]
+        return {call.data["entity_id"]: {"events": rows}}
+
+    hass.services.async_register("calendar", "get_events", events, supports_response=SupportsResponse.ONLY)
+    hass.states.async_set("calendar.vacances_scolaires", "off")
+    hass.set_state(CoreState.running)
+    hass.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+    await hass.async_block_till_done()
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=15))
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get(_entity(hass, "sensor", "next")).attributes["date"] == "2027-03-17"

@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "school_canteen"
-VERSION: Final = "1.3.2"
+VERSION: Final = "1.3.3"
 
 # The Lovelace card served by the integration.
 CARD_URL: Final = f"/{DOMAIN}/school-canteen-card.js"

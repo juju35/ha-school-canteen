@@ -13,6 +13,7 @@ from homeassistant.const import Platform
 from homeassistant.core import CoreState, HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.typing import ConfigType
 
 from .const import CONF_CSV_URL, DOMAIN
@@ -43,6 +44,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: CanteenConfigEntry) -> b
     def _new_day(_now: datetime) -> None:
         """Today's and the next lunch move at midnight, without a new download."""
         coordinator.async_update_listeners()
+
+    if hass.state is not CoreState.running:
+
+        async def _started(_hass: HomeAssistant) -> None:
+            """The closure calendars may load after this integration: read them once everything is up."""
+            await coordinator.async_request_refresh()
+
+        entry.async_on_unload(async_at_started(hass, _started))
 
     entry.async_on_unload(async_track_time_change(hass, _new_day, hour=0, minute=0, second=5))
     entry.async_on_unload(entry.add_update_listener(_options_updated))
