@@ -217,7 +217,7 @@ function weekHtml(hass, model, open) {
   const strip = model.week
     .map(
       (day) =>
-        `<div class="${cls(day)}"><b>${esc(dayName(hass, day.date))}</b><span class="ell">${esc(day.served ? day.main : tr(hass, 'off'))}</span></div>`,
+        `<div class="${cls(day)}"><b>${esc(dayName(hass, day.date))}</b><span class="ell">${esc(day.served ? day.main : day.closed_reason || tr(hass, 'off'))}</span></div>`,
     )
     .join('');
   const grid = model.week

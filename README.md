@@ -288,3 +288,9 @@ Menu data: open data portals of Rennes Métropole, Toulouse Métropole and the L
 If you find this project useful, you can support its development:
 
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+
+## School closures
+
+Menus and upcoming lunches honor explicit closure notices and the dedicated all-day HA calendars `calendar.vacances_scolaires` and `calendar.france`. Override the entity IDs with `input_text.school_calendar` and `input_text.holiday_calendar`. A successful calendar response, including an empty one, takes precedence over external data. Dates are refreshed with the menus every six hours.
+
+On French installations, an unavailable calendar falls back to the [ministry school calendar](https://data.education.gouv.fr/explore/dataset/fr-en-calendrier-scolaire/) or [public holidays](https://calendrier.api.gouv.fr/jours-feries/). Only the academy or holiday region and year are requested. Successful responses are cached for 24 hours. Rennes, Toulouse and La Rochelle use Rennes, Toulouse and Poitiers respectively. For other municipalities, set `input_text.school_academy` to an official academy name. Set `input_text.holiday_zone` to override `metropole`. Turn off `input_boolean.school_api` to suppress external calendar requests. Local closures still need an entry or a notice from the menu provider.

@@ -178,6 +178,20 @@ def parse_school(record: dict[str, Any]) -> School | None:
     return School(school_id, name, sector, school_kind(record.get("nom_specialite_principale"), name))
 
 
+def _closure(notice: str | None) -> str | None:
+    """Only recognize closure headings, never a mention inside a menu description."""
+    text = _plain(notice or "")
+    if text in CLOSED_WORDS:
+        return CLOSED_WORDS[text]
+    if re.match(r"^VACANCES(?: SCOLAIRES)? (?:DE |D’|DU |DES )", text):
+        return "Vacances"
+    if re.match(r"^PONT (?:DE L’|D’)?ASCENSION\b", text):
+        return "Pont de l’Ascension"
+    if re.match(r"^(?:JOUR )?FERIE(?: *[(:-]|$)", text):
+        return "Férié"
+    return None
+
+
 def parse_meal(record: dict[str, Any]) -> Meal | None:
     """A menu record of ``menus-cantines``, or None when its date is missing or malformed."""
     try:
@@ -194,8 +208,8 @@ def parse_meal(record: dict[str, Any]) -> Meal | None:
         # "FERIE" in every course: a day without lunch, whatever the comments say.
         meal.closed = CLOSED_WORDS[min(texts)]
         meal.dishes.clear()
-    elif reason := CLOSED_WORDS.get(_plain(meal.day_comment or "")):
-        # Rennes publishes real menus for holiday childcare even when school is closed.
+    elif reason := _closure(meal.day_comment):
+        # A daily closure notice takes precedence over populated courses.
         meal.closed = reason
         meal.dishes.clear()
     elif len(texts) == 1 and sum(course in meal.dishes for course in LUNCH) > 1:
