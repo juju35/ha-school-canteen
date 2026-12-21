@@ -2,7 +2,7 @@
  * School Canteen card: today's and tomorrow's school lunch side by side, and the week.
  * Served by the school_canteen integration (https://github.com/juju35/ha-school-canteen).
  */
-const SCHOOL_CANTEEN_CARD_VERSION = '1.3.2';
+const SCHOOL_CANTEEN_CARD_VERSION = '1.3.3';
 
 // UI strings, one entry per language (course names and labels included).
 const STRINGS = {

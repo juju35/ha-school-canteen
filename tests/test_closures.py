@@ -24,6 +24,18 @@ def test_ministry_dates() -> None:
     assert school_days(rows) == {DAY: "Pont de l'Ascension"}
 
 
+def test_ministry_break_ends_on_resumption_day() -> None:
+    """Classes resume on the end date of a break: lunch is served that day."""
+    christmas = {
+        "description": "Vacances de Noël",
+        "start_date": "2026-12-18T23:00:00+00:00",
+        "end_date": "2027-01-03T23:00:00+00:00",
+    }
+    days = school_days([christmas])
+    assert min(days) == date(2026, 12, 19)
+    assert max(days) == date(2027, 1, 3)
+
+
 @pytest.mark.freeze_time("2027-05-06 10:00:00")
 async def test_calendar_precedence(hass: HomeAssistant) -> None:
     """An empty holiday calendar is authoritative, the school event ends exclusively."""
