@@ -14,6 +14,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util import dt as dt_util
 
 from .api import ApiError, Meal, RennesCanteenApi, School
+from .closures import Closures
 from .const import (
     CITY_LA_ROCHELLE,
     CITY_RENNES,
@@ -71,6 +72,7 @@ class CanteenCoordinator(DataUpdateCoordinator[CanteenData]):
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL)
         session = async_get_clientsession(hass)
         self.city = entry.data.get(CONF_CITY, CITY_RENNES)
+        self.closures = Closures(hass, self.city)
         self.api = RennesCanteenApi(session)
         self.toulouse = ToulouseCanteenApi(session)
         # A "menus collectifs" file: the address set in the options, else the one chosen (La Rochelle's by default).
@@ -120,6 +122,7 @@ class CanteenCoordinator(DataUpdateCoordinator[CanteenData]):
             if now - self._failing_since >= SOURCE_DOWN_ISSUE_AFTER:
                 self._raise_issue()
             raise
+        await self.closures.apply(data.meals)
         self._failing_since = None
         ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
         return data

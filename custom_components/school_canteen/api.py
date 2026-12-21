@@ -55,6 +55,10 @@ LABELS: dict[str, str] = {
 _CODE_SPLIT = re.compile(r"[\s/,;+]+")
 # Words the portal puts in every course of a day without lunch, and how to show them.
 CLOSED_WORDS: dict[str, str] = {
+    "JOUR FERIE": "Férié",
+    "PONT": "Pont",
+    "PONT DE L’ASCENSION": "Pont de l’Ascension",
+    "VACANCES SCOLAIRES": "Vacances",
     "FERIE": "Férié",
     "VACANCES": "Vacances",
     "FERME": "Fermé",
@@ -94,7 +98,7 @@ class Meal:
     dishes: dict[str, Dish] = field(default_factory=dict)
     day_comment: str | None = None
     week_comment: str | None = None
-    closed: str | None = None  # "Férié"… when every course says the day has no lunch
+    closed: str | None = None  # "Férié"… when school lunch is cancelled
 
     @property
     def served(self) -> bool:
@@ -133,7 +137,7 @@ def sort_key(text: str) -> str:
 
 def _plain(text: str) -> str:
     """Upper case without accents, to compare portal words."""
-    return sort_key(text).upper()
+    return sort_key(text).upper().replace("'", "’")
 
 
 def parse_labels(codes: Any) -> list[str]:
@@ -174,6 +178,20 @@ def parse_school(record: dict[str, Any]) -> School | None:
     return School(school_id, name, sector, school_kind(record.get("nom_specialite_principale"), name))
 
 
+def _closure(notice: str | None) -> str | None:
+    """Only recognize closure headings, never a mention inside a menu description."""
+    text = _plain(notice or "")
+    if text in CLOSED_WORDS:
+        return CLOSED_WORDS[text]
+    if re.match(r"^VACANCES(?: SCOLAIRES)? (?:DE |D’|DU |DES )", text):
+        return "Vacances"
+    if re.match(r"^PONT (?:DE L’|D’)?ASCENSION\b", text):
+        return "Pont de l’Ascension"
+    if re.match(r"^(?:JOUR )?FERIE(?: *[(:-]|$)", text):
+        return "Férié"
+    return None
+
+
 def parse_meal(record: dict[str, Any]) -> Meal | None:
     """A menu record of ``menus-cantines``, or None when its date is missing or malformed."""
     try:
@@ -189,6 +207,10 @@ def parse_meal(record: dict[str, Any]) -> Meal | None:
     if texts and texts <= CLOSED_WORDS.keys():
         # "FERIE" in every course: a day without lunch, whatever the comments say.
         meal.closed = CLOSED_WORDS[min(texts)]
+        meal.dishes.clear()
+    elif reason := _closure(meal.day_comment):
+        # A daily closure notice takes precedence over populated courses.
+        meal.closed = reason
         meal.dishes.clear()
     elif len(texts) == 1 and sum(course in meal.dishes for course in LUNCH) > 1:
         # One text in every course ("Repas de fin d'année"): shown once, as the main course.

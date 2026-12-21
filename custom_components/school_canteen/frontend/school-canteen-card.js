@@ -2,7 +2,7 @@
  * School Canteen card: today's and tomorrow's school lunch side by side, and the week.
  * Served by the school_canteen integration (https://github.com/juju35/ha-school-canteen).
  */
-const SCHOOL_CANTEEN_CARD_VERSION = '1.3.0';
+const SCHOOL_CANTEEN_CARD_VERSION = '1.3.1';
 
 // UI strings, one entry per language (course names and labels included).
 const STRINGS = {
@@ -217,7 +217,7 @@ function weekHtml(hass, model, open) {
   const strip = model.week
     .map(
       (day) =>
-        `<div class="${cls(day)}"><b>${esc(dayName(hass, day.date))}</b><span class="ell">${esc(day.served ? day.main : tr(hass, 'off'))}</span></div>`,
+        `<div class="${cls(day)}"><b>${esc(dayName(hass, day.date))}</b><span class="ell">${esc(day.served ? day.main : day.closed_reason || tr(hass, 'off'))}</span></div>`,
     )
     .join('');
   const grid = model.week
