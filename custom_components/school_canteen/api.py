@@ -55,6 +55,10 @@ LABELS: dict[str, str] = {
 _CODE_SPLIT = re.compile(r"[\s/,;+]+")
 # Words the portal puts in every course of a day without lunch, and how to show them.
 CLOSED_WORDS: dict[str, str] = {
+    "JOUR FERIE": "Férié",
+    "PONT": "Pont",
+    "PONT DE L’ASCENSION": "Pont de l’Ascension",
+    "VACANCES SCOLAIRES": "Vacances",
     "FERIE": "Férié",
     "VACANCES": "Vacances",
     "FERME": "Fermé",
@@ -94,7 +98,7 @@ class Meal:
     dishes: dict[str, Dish] = field(default_factory=dict)
     day_comment: str | None = None
     week_comment: str | None = None
-    closed: str | None = None  # "Férié"… when every course says the day has no lunch
+    closed: str | None = None  # "Férié"… when school lunch is cancelled
 
     @property
     def served(self) -> bool:
@@ -133,7 +137,7 @@ def sort_key(text: str) -> str:
 
 def _plain(text: str) -> str:
     """Upper case without accents, to compare portal words."""
-    return sort_key(text).upper()
+    return sort_key(text).upper().replace("'", "’")
 
 
 def parse_labels(codes: Any) -> list[str]:
@@ -189,6 +193,10 @@ def parse_meal(record: dict[str, Any]) -> Meal | None:
     if texts and texts <= CLOSED_WORDS.keys():
         # "FERIE" in every course: a day without lunch, whatever the comments say.
         meal.closed = CLOSED_WORDS[min(texts)]
+        meal.dishes.clear()
+    elif reason := CLOSED_WORDS.get(_plain(meal.day_comment or "")):
+        # Rennes publishes real menus for holiday childcare even when school is closed.
+        meal.closed = reason
         meal.dishes.clear()
     elif len(texts) == 1 and sum(course in meal.dishes for course in LUNCH) > 1:
         # One text in every course ("Repas de fin d'année"): shown once, as the main course.

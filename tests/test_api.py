@@ -123,3 +123,23 @@ async def test_errors(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, 
     aioclient_mock.get(SCHOOLS_URL, **answer)
     with pytest.raises(ApiError):
         await RennesCanteenApi(async_get_clientsession(hass)).async_schools()
+
+
+@pytest.mark.parametrize(
+    ("notice", "reason"),
+    [
+        ("VACANCES", "Vacances"),
+        ("Vacances scolaires", "Vacances"),
+        ("Jour férié", "Férié"),
+        ("FERIE", "Férié"),
+        ("PONT", "Pont"),
+        ("Pont de l'Ascension", "Pont de l’Ascension"),
+    ],
+)
+def test_closure_overrides_populated_menu(notice: str, reason: str) -> None:
+    """A closure in the daily notice takes precedence over ordinary dishes."""
+    meal = parse_meal(menu("2026-12-21", ouverture=notice, plat="Chili sin carné"))
+    assert meal is not None
+    assert not meal.served
+    assert meal.closed_reason == reason
+    assert not meal.dishes

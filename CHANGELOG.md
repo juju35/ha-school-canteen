@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 - 2026-12-21
+
+### Fixes
+- Honor explicit Rennes school closure notices even when the daily record includes dishes.
+
 ## 1.3.0 - 2026-12-13
 
 ### Features
