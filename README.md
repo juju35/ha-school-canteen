@@ -83,7 +83,7 @@ Today's and tomorrow's lunch side by side, with the labels of each meal, and the
 | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini.png" alt="Mini card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini-dark.png" alt="Mini card, dark theme" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini-zoom.png" alt="Mini card opened" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/screenshots/mini-zoom-dark.png" alt="Mini card opened, dark theme" width="400"> |
 
-**Animation**: steam rises from the pot on days with a lunch (still on days without, and with *reduce motion*). The scene turns to night with a dark theme.
+**Animation**: the header shows the self-service counter; with a lunch, the dishes are behind the glass and steam rises from the pot (still with *reduce motion*), without one the shutter is down. The scene turns to night with a dark theme.
 
 | Light | Dark |
 |---|---|
