@@ -2,7 +2,7 @@
  * School Canteen card: today's and tomorrow's school lunch side by side, and the week.
  * Served by the school_canteen integration (https://github.com/juju35/ha-school-canteen).
  */
-const SCHOOL_CANTEEN_CARD_VERSION = '1.3.3';
+const SCHOOL_CANTEEN_CARD_VERSION = '1.4.0';
 
 // UI strings, one entry per language (course names and labels included).
 const STRINGS = {
@@ -254,27 +254,39 @@ function weekHtml(hass, model, open) {
   </div>`;
 }
 
-function sceneHtml(served, night) {
-  const c = night
-    ? { wall: '#3A3530', win: '#1E2A3A', frame: '#5A4632', tray: '#5E5E5E', pot: '#444', a: '#993C1D', b: '#3B6D11', star: '#FAC775' }
-    : { wall: '#E8D5BE', win: '#DCEBF7', frame: '#C9A27A', tray: '#B3B3B3', pot: '#878787', a: '#F0997B', b: '#97C459', star: 'none' };
-  const steam = served
-    ? `<path class="steam s1" d="M110 28 q3 -4 0 -8" /><path class="steam s2" d="M118 28 q3 -4 0 -8" />`
-    : '';
-  return `<svg class="scene" width="140" height="78" viewBox="0 0 140 78" aria-hidden="true">
-    <rect x="96" y="52" width="44" height="26" fill="${c.wall}"/>
-    <g class="wide">
-      <rect x="0" y="52" width="96" height="26" fill="${c.wall}"/>
-      <rect x="8" y="10" width="38" height="30" rx="3" fill="${c.win}" stroke="${c.frame}"/>
-      <line x1="27" y1="10" x2="27" y2="40" stroke="${c.frame}"/>
-      <circle cx="18" cy="19" r="2.5" fill="${c.star}"/>
-      <rect x="56" y="44" width="40" height="8" rx="2" fill="${c.tray}"/>
-      <circle cx="68" cy="44" r="6" fill="${c.a}"/><circle cx="84" cy="45" r="5" fill="${c.b}"/>
-    </g>
-    <rect x="104" y="34" width="26" height="18" rx="3" fill="${c.pot}"/>
-    ${steam}
-  </svg>`;
+// The self-service counter, 230 × 80 (x 200 to 430), at the right of the header and fading in after the text: with a lunch,
+// the dishes behind the glass and the pot steaming; without, the shutter down and the menu board saying so.
+function sceneHtml(served, night, closed) {
+  const k = (day, dark) => (night ? dark : day);
+  const board = `<rect x="230" y="10" width="46" height="32" rx="2" fill="${k("#a87447", "#6b4d35")}"/><rect x="232.5" y="12.5" width="41" height="27" fill="#2f4a3f"/><text x="253" y="20.5" text-anchor="middle" font-size="6" font-weight="700" fill="#fff">MENU</text>`;
+  const counter = `<rect x="286" y="58" width="144" height="22" fill="${k("#b9c4ce", "#5f6b7a")}"/><rect x="284" y="55" width="148" height="4" rx="1" fill="${k("#dfe5ea", "#8b97a5")}"/><path d="M286 59h144v3h-144Z" fill="#000" opacity=".1"/><path d="M286 64h144M322 61v19M358 61v19M394 61v19" stroke="#fff" stroke-width=".8" opacity=".35"/>`;
+  const pot = `<path d="M388 39h30v13q0 4 -4 4h-22q-4 0 -4 -4Z" fill="${k("#8996a4", "#6b7786")}"/><path d="M388 39h9v17h-5q-4 0 -4 -4Z" fill="#fff" opacity=".2"/><rect x="385.5" y="36.5" width="35" height="4" rx="1.5" fill="${k("#a9b5c1", "#8b97a5")}"/><path d="M384 45h4M418 45h4" stroke="#5a6674" stroke-width="2.6" stroke-linecap="round"/>`;
+  const text = esc(closed.toUpperCase());
+  const size = Math.min(7.5, 62 / Math.max(1, closed.length)).toFixed(1);
+  return `<svg class="scene" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${board}${counter}${
+    served
+      ? `<path d="M238 26h20M238 30.5h26M238 35h16" stroke="#e9f5ee" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M264 24.5l1.5 1.5l3 -3" stroke="#ffd166" stroke-width="1.3" fill="none"/><path d="M290 50h27l-2 6h-23Z" fill="${k("#eef2f5", "#a4afbb")}" stroke="${k("#aab6c1", "#7c8896")}" stroke-width=".7"/><g fill="#ff8a3c"><circle cx="296" cy="49" r="4"/><circle cx="303.5" cy="47.5" r="4.6"/><circle cx="311" cy="49" r="4"/></g><g fill="#ffb46b"><circle cx="295" cy="47.5" r="1.4"/><circle cx="302" cy="45.5" r="1.7"/><circle cx="310" cy="47.5" r="1.4"/></g><path d="M320 50h27l-2 6h-23Z" fill="${k("#eef2f5", "#a4afbb")}" stroke="${k("#aab6c1", "#7c8896")}" stroke-width=".7"/><g fill="#59b548"><circle cx="326" cy="49" r="4"/><circle cx="333.5" cy="47.5" r="4.6"/><circle cx="341" cy="49" r="4"/></g><g fill="#8fd672"><circle cx="325" cy="47.5" r="1.4"/><circle cx="332" cy="45.5" r="1.7"/><circle cx="340" cy="47.5" r="1.4"/></g><path d="M350 50h27l-2 6h-23Z" fill="${k("#eef2f5", "#a4afbb")}" stroke="${k("#aab6c1", "#7c8896")}" stroke-width=".7"/><g fill="#ffd35a"><circle cx="356" cy="49" r="4"/><circle cx="363.5" cy="47.5" r="4.6"/><circle cx="371" cy="49" r="4"/></g><g fill="#fff0a8"><circle cx="355" cy="47.5" r="1.4"/><circle cx="362" cy="45.5" r="1.7"/><circle cx="370" cy="47.5" r="1.4"/></g><path d="M288 55V32M379 55V32" stroke="${k("#9fabb7", "#8b97a5")}" stroke-width="1.8"/><path d="M286 32H381L376 42H291Z" fill="#dff3ff" opacity="${k("0.6", "0.25")}"/><path d="M286 32H381" stroke="${k("#fff", "#a4afbb")}" stroke-width="2.2"/>${pot}<path d="M412 38L421 21" stroke="#c2ccd5" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="${k('#a9b5c1', '#b9c3d2')}" stroke-width="1.7" stroke-linecap="round"><path class="steam s1" d="M394 33q-3 -4 0 -7t0 -7"/><path class="steam s2" d="M401 33q-3 -4 0 -7t0 -7"/><path class="steam s3" d="M408 33q-3 -4 0 -7t0 -7"/></g>`
+      : `<text x="253" y="33.5" text-anchor="middle" font-size="${size}" font-weight="700" fill="#ffd166">${text}</text><rect x="284" y="2" width="98" height="54" fill="${k("#ccd5dc", "#6a7789")}" rx="1"/><path d="M284 6h98M284 10.2h98M284 14.4h98M284 18.6h98M284 22.8h98M284 27h98M284 31.2h98M284 35.4h98M284 39.6h98M284 43.8h98M284 48h98M284 52.2h98" stroke="${k("#a9b4c0", "#46525f")}" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="284" y="53" width="98" height="3" fill="#59636f" rx="1"/>${pot}`
+  }</svg>`;
 }
+
+
+// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
+// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
+const fitScene = (root, text, limit) => {
+  const banner = root?.querySelector?.(".hd");
+  const box = banner?.querySelector?.(".scene")?.getBoundingClientRect?.();
+  if (!box?.width || !banner.style?.setProperty) return;
+  let end = 0;
+  for (const n of banner.querySelectorAll(text)) {
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
+  }
+  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
+  banner.style.setProperty("--sf0", `${from}px`);
+  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
+};
 
 function headerHtml(hass, config, model, mini, expanded) {
   const served = model.served;
@@ -296,7 +308,7 @@ function headerHtml(hass, config, model, mini, expanded) {
   return `<div class="hd">${button}
     <div class="ic ${served ? 'on' : ''}">${svgIcon(ICONS.canteen)}</div>
     <div class="hd-text"><div class="ttl"><span>${esc(config.title || tr(hass, 'title'))}</span>${pill}</div>${sub}</div>
-    ${sceneHtml(served, isNight(hass, config))}
+    ${sceneHtml(served, isNight(hass, config), tr(hass, 'off'))}
     <div class="floor"></div>
   </div>`;
 }
@@ -309,8 +321,9 @@ ha-card { display: block; overflow: hidden; container-type: inline-size; contain
   font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif); }
 button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; padding: 0; }
 .mdi { width: 14px; height: 14px; fill: currentColor; flex: none; }
-.hd { position: relative; height: 90px; display: flex; align-items: center; gap: 12px; padding: 0 14px; overflow: hidden; background: #fbf3e8; }
-.night .hd { background: #26282d; }
+.hd { position: relative; height: 90px; display: flex; align-items: center; gap: 12px; padding: 0 14px 10px; box-sizing: border-box; overflow: hidden;
+  background: repeating-linear-gradient(rgba(190,120,60,.1) 0 1px, transparent 1px 8px), conic-gradient(at 1px 8px, transparent 75%, rgba(190,120,60,.1) 0) 0 0 / 20px 16px, conic-gradient(at 1px 8px, transparent 75%, rgba(190,120,60,.1) 0) 10px 8px / 20px 16px, linear-gradient(#fff4e2, #fbe3c4); }
+.night .hd { background: repeating-linear-gradient(rgba(0,0,0,.16) 0 1px, transparent 1px 8px), conic-gradient(at 1px 8px, transparent 75%, rgba(0,0,0,.16) 0) 0 0 / 20px 16px, conic-gradient(at 1px 8px, transparent 75%, rgba(0,0,0,.16) 0) 10px 8px / 20px 16px, linear-gradient(#3b2f2a, #483a32); }
 .ic { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; z-index: 1;
   background: var(--card-background-color, #fff); border: 1px solid #d1d1d1; color: #878787; }
 .ic.on { border-color: #f0997b; color: #d85a30; }
@@ -330,16 +343,17 @@ button { font: inherit; background: none; border: none; cursor: pointer; color: 
 .slug.next { background: #e6f1fb; color: #185fa5; }
 .night .slug.today { background: #3a2219; color: #f0997b; }
 .night .slug.next { background: #14273a; color: #85b7eb; }
-.scene { position: absolute; right: 0; bottom: 12px; }
-.mini .scene { right: 40px; }
-/* Narrow card: only the pot stays, so the scene never runs under the title. */
-@container canteen (max-width: 400px) { .scene .wide { display: none; } }
-.steam { stroke: #b3b3b3; fill: none; stroke-width: 1.5; animation: steam 2.4s ease-in-out infinite; }
-.steam.s2 { animation-delay: 1.2s; }
+/* The picture fades in after the text; --k is its scale. */
+.scene { position: absolute; right: 0; bottom: 10px; width: calc(230px * var(--k, 1)); height: calc(80px * var(--k, 1)); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
+.mini .scene { right: 30px; --sf2: 14px; }
+@container canteen (max-width: 340px) { .scene { --k: 0.75; } }
+.steam { animation: steam 2.4s ease-in-out infinite; }
+.steam.s2 { animation-delay: -0.8s; } .steam.s3 { animation-delay: -1.6s; }
 @keyframes steam { 0% { transform: translateY(0); opacity: 0.8; } 100% { transform: translateY(-8px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .steam { animation: none; } }
-.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #c9a27a; }
-.night .floor { background: #4a3a2a; }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(#a3afb9, #a3afb9) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #aeb9c2 0 1px, #cbd3da 1px 20px); }
+.night .floor { background: linear-gradient(#5a6574, #5a6574) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #333d4a 0 1px, #434e5c 1px 20px); }
 .expand { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; z-index: 2; display: flex;
   align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.8); color: #5e5e5e; }
 .night .expand { background: rgba(0, 0, 0, 0.4); color: #d1d1d1; }
@@ -433,10 +447,15 @@ class SchoolCanteenBaseCard extends HTMLElement {
 
   connectedCallback() {
     document.addEventListener('click', this._onOutside, true);
+    // The picture fades in after the text: measured again at each new width.
+    if (typeof ResizeObserver !== 'function') return;
+    this._resize ??= new ResizeObserver(() => requestAnimationFrame(() => this._fit()));
+    this._resize.observe(this);
   }
 
   disconnectedCallback() {
     document.removeEventListener('click', this._onOutside, true);
+    this._resize?.disconnect();
     // Leaving the page: open sections come back closed.
     this._grid = false;
     this._expanded = false;
@@ -459,6 +478,10 @@ class SchoolCanteenBaseCard extends HTMLElement {
   static getStubConfig(hass) {
     const entity = todaySensors(hass)[0];
     return entity ? { entity } : {};
+  }
+
+  _fit() {
+    fitScene(this.shadowRoot, '.hd-text :is(.ttl > span, .sub, .slug)', 0.55);
   }
 
   _render() {
@@ -484,6 +507,7 @@ class SchoolCanteenBaseCard extends HTMLElement {
       body = header + full;
     }
     this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="${night ? 'night' : ''}${mini ? ' mini' : ''}">${body}</ha-card>`;
+    this._fit();
     this.shadowRoot.querySelector('.grid-toggle')?.addEventListener('click', (event) => {
       event.stopPropagation();
       this._grid = !this._grid;

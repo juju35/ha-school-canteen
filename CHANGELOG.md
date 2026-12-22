@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 - 2026-12-22
+
+### Features
+- The card's header is redrawn as the self-service counter, day and night: the menu board, the dishes behind the glass and the pot steaming on days with a lunch; the shutter down without one.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.3.3 - 2026-12-21
 
 ### Fixes
