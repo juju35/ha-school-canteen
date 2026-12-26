@@ -2,7 +2,7 @@
  * School Canteen card: today's and tomorrow's school lunch side by side, and the week.
  * Served by the school_canteen integration (https://github.com/juju35/ha-school-canteen).
  */
-const SCHOOL_CANTEEN_CARD_VERSION = '1.4.0';
+const SCHOOL_CANTEEN_CARD_VERSION = '1.4.1';
 
 // UI strings, one entry per language (course names and labels included).
 const STRINGS = {
@@ -484,6 +484,28 @@ class SchoolCanteenBaseCard extends HTMLElement {
     fitScene(this.shadowRoot, '.hd-text :is(.ttl > span, .sub, .slug)', 0.55);
   }
 
+  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
+  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
+  // card, which moves its scroll position.
+  _fill(html) {
+    const root = this.shadowRoot;
+    const card = root.querySelector('ha-card');
+    const next = card && document.createElement('template');
+    if (next) next.innerHTML = html;
+    const fresh = next?.content.querySelector('ha-card');
+    if (!fresh) {
+      root.innerHTML = html;
+      return;
+    }
+    for (const { name } of [...card.attributes]) card.removeAttribute(name);
+    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
+    card.replaceChildren(...fresh.childNodes);
+    const nodes = [...next.content.childNodes];
+    for (const node of [...root.childNodes]) if (node !== card) node.remove();
+    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
+    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
+  }
+
   _render() {
     if (!this._config || !this._hass || !this.shadowRoot) return;
     const hass = this._hass;
@@ -506,7 +528,7 @@ class SchoolCanteenBaseCard extends HTMLElement {
           : '';
       body = header + full;
     }
-    this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="${night ? 'night' : ''}${mini ? ' mini' : ''}">${body}</ha-card>`;
+    this._fill(`<style>${STYLES}</style><ha-card class="${night ? 'night' : ''}${mini ? ' mini' : ''}">${body}</ha-card>`);
     this._fit();
     this.shadowRoot.querySelector('.grid-toggle')?.addEventListener('click', (event) => {
       event.stopPropagation();
