@@ -36,6 +36,9 @@ gather the CHANGELOG sections of every version since the previous tag.
 The `Version consistency` check (validate.yml) requires the **same version in every place**,
 or the release fails.
 
+The release adds a `.gz` next to each JavaScript file: Home Assistant serves it in the file's place. Replacing a file of an
+installed release by hand means removing its `.gz` too.
+
 ## Bumping the version
 This is an **INTEGRATION** repo. A bump is complete only when **every** file below
 carries the new version, updated together in one commit:
