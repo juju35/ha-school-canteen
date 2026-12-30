@@ -39,6 +39,8 @@ or the release fails.
 The release adds a `.gz` next to each JavaScript file: Home Assistant serves it in the file's place. Replacing a file of an
 installed release by hand means removing its `.gz` too.
 
+- The release minifies the frontend with `scripts/minify.mjs` (esbuild) before the zip; sources, tests and screenshots keep the readable files.
+
 ## Bumping the version
 This is an **INTEGRATION** repo. A bump is complete only when **every** file below
 carries the new version, updated together in one commit:
