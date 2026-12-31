@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-school-canteen/main/custom_components/school_canteen/brand/icon.png" alt="School Canteen" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-school-canteen">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Home Assistant integration that brings the **school canteen menus** of a school into Home Assistant:
 today's lunch, the next lunch and a calendar of every published menu, with the organic, local and
 vegetarian labels of each course, plus a **Lovelace card** that shows today's and tomorrow's lunch side by side.
