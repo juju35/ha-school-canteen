@@ -195,6 +195,7 @@ entity: sensor.ecole_maternelle_carle_bahon_today_s_lunch
 | `show_week` | both | `true` | The week strip and the week grid under the two days |
 | `show_snack` | both | `true` | The afternoon snack in the courses |
 | `illustration_theme` | both | `auto` | `auto` (night scene with a dark theme), `day` or `night` |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 
 "Both": the mini card uses the option in its opened view, and its visual editor offers it too.
 
